@@ -279,27 +279,29 @@ test("validates Turnstile and sends a structured rental enquiry", async () => {
     return Response.json({ success: true, hostname: "www.cumbuco.net.br" });
   };
 
+  const enquiryRequest = (message) => new Request("https://www.cumbuco.net.br/api/enquiry", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      property: "Villa Branca",
+      propertySlug: "villa-branca",
+      arrival: today,
+      departure,
+      guests: 4,
+      name: "Test Guest",
+      email: "guest@example.com",
+      message,
+      consent: true,
+      turnstileToken: "valid-token",
+    }),
+  });
+
   try {
-    const response = await worker.fetch(
-      new Request("https://www.cumbuco.net.br/api/enquiry", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          property: "Villa Branca",
-          propertySlug: "villa-branca",
-          arrival: today,
-          departure,
-          guests: 4,
-          name: "Test Guest",
-          email: "guest@example.com",
-          message: "Airport transfer, please.",
-          consent: true,
-          turnstileToken: "valid-token",
-        }),
-      }),
-      configuredEnv,
-      context,
-    );
+    const spam = await worker.fetch(enquiryRequest("XEvil solver available via 2captcha"), configuredEnv, context);
+    assert.equal(spam.status, 400);
+    assert.equal(sent.length, 0);
+
+    const response = await worker.fetch(enquiryRequest("The CAPTCHA timed out. Airport transfer, please."), configuredEnv, context);
 
     assert.equal(response.status, 200);
     assert.equal((await response.json()).ok, true);
