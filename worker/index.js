@@ -322,6 +322,12 @@ async function verifyTurnstile(token, request, secret) {
   }
 }
 
+function isCaptchaSolverAd(message) {
+  const text = message.normalize("NFKC");
+  return /\bxevil\b/i.test(text) &&
+    /\b(?:2captcha|deathbycaptcha|rucaptcha|home of xevil|captcha[- ]solver|quebrador de captcha)\b/i.test(text);
+}
+
 async function enquiry(request, env) {
   const rejected = await requestGate(request, env);
   if (rejected) return rejected;
@@ -361,7 +367,8 @@ async function enquiry(request, env) {
     guests < 1 ||
     guests > 30 ||
     !validStayDates(arrival, departure) ||
-    input.consent !== true
+    input.consent !== true ||
+    isCaptchaSolverAd(message)
   ) {
     return json({ error: "Please check the enquiry details and try again." }, 400);
   }
