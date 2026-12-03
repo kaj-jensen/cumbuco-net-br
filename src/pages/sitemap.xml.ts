@@ -32,7 +32,6 @@ export async function GET({ site }: { site: URL }) {
     "/featured-partners/",
     "/list-your-property/",
     "/listings/apartment/",
-    "/listings/house/",
     "/listings/villa/",
     "/action/entire-home/",
   ];

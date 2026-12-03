@@ -133,13 +133,13 @@
       "url": "https://www.cumbuco.net/action/entire-home/"
     },
     {
-      "label": "House",
-      "url": "https://www.cumbuco.net/listings/house/"
+      "label": "Villa",
+      "url": "https://www.cumbuco.net/listings/villa/"
     }
   ],
   "title": "Dunas Village Cumbuco",
   "youtubeId": null,
   "legacyUrl": "https://www.cumbuco.net.br/properties/dunas-village-cumbuco/",
-  "propertyType": "house",
+  "propertyType": "villa",
   "rentalType": "entire-home"
 }

@@ -5,7 +5,7 @@ export const site = {
   phone: "+55 85 98813 9402",
   email: "info@cumbuco.net.br",
   description:
-    "Casas, apartamentos e villas para aluguel por temporada, com um guia local de Cumbuco, Ceará.",
+    "Villas e apartamentos para aluguel por temporada, com um guia local de Cumbuco, Ceará.",
   locale: "pt-BR",
   primaryNavigation: [
     {
@@ -13,9 +13,8 @@ export const site = {
       href: "/properties/",
       children: [
         { label: "Todos os imóveis", href: "/properties/" },
-        { label: "Casas de praia", href: "/casas-de-praia-cumbuco/" },
+        { label: "Villas com piscina", href: "/casas-de-praia-cumbuco/" },
         { label: "Apartamentos", href: "/listings/apartment/" },
-        { label: "Casas", href: "/listings/house/" },
         { label: "Villas", href: "/listings/villa/" },
       ],
     },

@@ -3,7 +3,7 @@ interface Props { property: any; priority?: boolean; }
 const { property, priority = false } = Astro.props;
 const data = property.data ?? property;
 const isFeatured = data.slug === "villa-branca";
-const typeLabels = { apartment: "Apartamento", house: "Casa", villa: "Villa" };
+const typeLabels = { apartment: "Apartamento", house: "Villa", villa: "Villa" };
 const typeLabel = typeLabels[data.propertyType as keyof typeof typeLabels];
 const cardImage = data.gallery[0].src.replace(/\.[^.]+$/, "-card.jpg");
 const cardImageSmall = data.gallery[0].src.replace(/\.[^.]+$/, "-card-480.jpg");

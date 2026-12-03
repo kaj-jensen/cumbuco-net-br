@@ -18,8 +18,8 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
 ---
 
 <BaseLayout
-  title="Cumbuco Aluguéis por Temporada: Casas e Apartamentos"
-  description="Casas, villas e apartamentos para aluguel por temporada em Cumbuco, Ceará. Consulte disponibilidade e receba uma cotação pessoal pelo WhatsApp."
+  title="Cumbuco Aluguéis por Temporada: Villas e Apartamentos"
+  description="Villas e apartamentos para aluguel por temporada em Cumbuco, Ceará. Consulte disponibilidade e receba uma cotação pessoal pelo WhatsApp."
   image={hero}
   preloadImage={heroSmallAvif}
   preloadImageSrcset={`${heroSmallAvif} 720w, ${heroLargeAvif} 1440w`}
@@ -45,7 +45,7 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
     <div class="shell hero-content">
       <p class="eyebrow">Cumbuco · Ceará · Brasil</p>
       <h1>Encontre seu lugar em Cumbuco.</h1>
-      <p>Escolha um apartamento, uma villa ou uma casa de temporada em Cumbuco e aproveite cada dia à beira-mar com nosso conhecimento local.</p>
+      <p>Escolha uma villa ou um apartamento em Cumbuco e aproveite cada dia à beira-mar com nosso conhecimento local.</p>
       <div class="hero-actions">
         <a class="button button--sun" href="/properties/">Encontre seu imóvel</a>
         <a class="text-link" href="/city/cumbuco/">Descubra Cumbuco →</a>
@@ -64,7 +64,7 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
     <div class="shell">
       <div class="section-heading">
         <div><p class="eyebrow">Imóveis em destaque</p><h2>Encontre seu lugar perto do mar.</h2></div>
-        <div class="property-heading-actions"><a class="text-link" href="/casas-de-praia-cumbuco/">Casas com piscina →</a><a class="button button--ghost" href="/properties/">Ver todos os imóveis</a></div>
+        <div class="property-heading-actions"><a class="text-link" href="/casas-de-praia-cumbuco/">Villas com piscina →</a><a class="button button--ghost" href="/properties/">Ver todos os imóveis</a></div>
       </div>
       <div class="property-grid">{featured.map((property) => <PropertyCard property={property} />)}</div>
     </div>
@@ -117,8 +117,7 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
       <p class="eyebrow">Escolha seu ritmo</p>
       <div class="type-grid">
         <a href="/listings/villa/"><span>01</span><h3>Villas</h3><p>Espaço, piscinas privativas e conforto para todo o grupo.</p></a>
-        <a href="/listings/house/"><span>02</span><h3>Casas</h3><p>Imóveis independentes com conforto e privacidade.</p></a>
-        <a href="/listings/apartment/"><span>03</span><h3>Apartamentos</h3><p>Praticidade perto da praia, de piscinas, jardins e da vila.</p></a>
+        <a href="/listings/apartment/"><span>02</span><h3>Apartamentos</h3><p>Praticidade perto da praia, de piscinas, jardins e da vila.</p></a>
       </div>
     </div>
   </section>
@@ -199,7 +198,7 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
   .destination-picture--portrait { position: absolute; bottom: 0; left: 0; width: min(45%, 17rem); height: 23rem; border: 0.45rem solid var(--paper); }
   .destination-note { position: absolute; right: 1.5rem; bottom: 0; max-width: 12rem; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.35; }
   .destination-note span { display: block; color: var(--coral); font-family: "Fraunces", Georgia, serif; font-size: 1.8rem; }
-  .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; border-block: 1px solid var(--line); }
+  .type-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; border-block: 1px solid var(--line); }
   .reviews-section { padding-bottom: clamp(1.75rem, 3vw, 2.75rem); }
   .stay-types { padding-top: clamp(1.75rem, 3vw, 2.75rem); }
   .type-grid a { padding: 2.25rem; border-right: 1px solid var(--line); text-decoration: none; }
