@@ -1,11 +1,11 @@
 {
-  "canonical": "https://www.cumbuco.net/properties/breezes-cumbuco/",
+  "canonical": "https://www.cumbuco.net.br/properties/breezes-cumbuco/",
   "coordinates": {
     "latitude": -3.635021,
     "longitude": -38.71207
   },
-  "descriptionHtml": "<h3>Breezes Cumbuco Apartment for Rent</h3>\n<p>Ocean front apartment with a total of 3 bedrooms all air conditioned. (2 bedrooms and 1 suite) with closet. Cabinets in the bedrooms, double bed in the suite and single in the bedroom, blindex in the bathrooms.</p>\n<p>Large living room in L, balcony with definitive view to the ocean. 2 bathrooms, kitchen, service area. The apartment is completely furnished. 01 parking space available with the apartment. Broadband internet and cable TV.</p>\n<p>The Condominium Cumbuco Breezes has large leisure area with swimming pools, gardens, party room, artificial lake, sauna, bar, kitchen and barbecue.</p>\n<p>Adult pool with wet bar and children’s pool, security guards, intercommunication throughout condominium, infrastructure for security system with monitoring and CCTV.</p>",
-  "descriptionText": "Breezes Cumbuco Apartment for Rent Ocean front apartment with a total of 3 bedrooms all air conditioned. (2 bedrooms and 1 suite) with closet. Cabinets in the bedrooms, double bed in the suite and single in the bedroom, blindex in the bathrooms. Large living room in L, balcony with definitive view to the ocean. 2 bathrooms, kitchen, service area. The apartment is completely furnished. 01 parking space available with the apartment. Broadband internet and cable TV. The Condominium Cumbuco Breezes has large leisure area with swimming pools, gardens, party room, artificial lake, sauna, bar, kitchen and barbecue. Adult pool with wet bar and children’s pool, security guards, intercommunication throughout condominium, infrastructure for security system with monitoring and CCTV.",
+  "descriptionHtml": "<p>O Breezes Cumbuco é um apartamento de frente para o mar com três quartos, incluindo uma suíte, todos com ar-condicionado. A acomodação possui armários nos quartos, cama de casal na suíte e camas de solteiro em outro quarto.</p>\n<p>A sala em L se abre para uma varanda com vista para o mar. O apartamento mobiliado conta com dois banheiros, cozinha, área de serviço, uma vaga de estacionamento, internet e TV a cabo.</p>\n<p>O condomínio oferece piscinas, jardins, salão de festas, lago artificial, sauna, bar, cozinha e churrasqueira. Há piscina para adultos com bar molhado, piscina infantil, portaria e estrutura de segurança com câmeras e comunicação interna.</p>",
+  "descriptionText": "O Breezes Cumbuco é um apartamento de frente para o mar com três quartos, incluindo uma suíte, todos com ar-condicionado. A acomodação possui armários nos quartos, cama de casal na suíte e camas de solteiro em outro quarto. A sala em L se abre para uma varanda com vista para o mar. O apartamento mobiliado conta com dois banheiros, cozinha, área de serviço, uma vaga de estacionamento, internet e TV a cabo. O condomínio oferece piscinas, jardins, salão de festas, lago artificial, sauna, bar, cozinha e churrasqueira. Há piscina para adultos com bar molhado, piscina infantil, portaria e estrutura de segurança com câmeras e comunicação interna.",
   "details": {
     "Address": "Av. Litorânea, 3982",
     "Bathrooms": "2",
@@ -21,16 +21,16 @@
     "State": "Ceará"
   },
   "features": [
-    "Kitchen",
+    "Cozinha",
     "TV",
-    "Pool",
-    "Free Parking on Premises",
-    "Wireless Internet",
-    "Family/Kid Friendly",
-    "Air Conditioner",
-    "24 hour entrance guard",
-    "Barbecue area",
-    "Cable TV"
+    "Piscina",
+    "Estacionamento",
+    "Wi-Fi",
+    "Adequado para famílias",
+    "Ar-condicionado",
+    "Portaria 24 horas",
+    "Churrasqueira",
+    "TV a cabo"
   ],
   "gallery": [
     {
@@ -162,10 +162,10 @@
   "postId": "2413",
   "reservedDates": [],
   "seo": {
-    "description": "Ocean front apartment with a total of 3 bedrooms all air conditioned. Large swimming pool area located in front of the beach in Cumbuco.",
+    "description": "Apartamento de frente para o mar em Cumbuco, com três quartos, ar-condicionado, varanda, piscinas no condomínio, internet e estacionamento. Consulte valores.",
     "modified": "2020-11-09T20:20:17+00:00",
     "ogImage": "https://www.cumbuco.net/wp-content/uploads/2017/10/cumbuco-breezes-1.jpg",
-    "title": "Breezes Cumbuco - Vacation Rentals Cumbuco"
+    "title": "Breezes Cumbuco | Aluguel em Cumbuco"
   },
   "slug": "breezes-cumbuco",
   "taxonomy": [
@@ -180,7 +180,7 @@
   ],
   "title": "Breezes Cumbuco",
   "youtubeId": null,
-  "legacyUrl": "https://www.cumbuco.net/properties/breezes-cumbuco/",
+  "legacyUrl": "https://www.cumbuco.net.br/properties/breezes-cumbuco/",
   "propertyType": "apartment",
   "rentalType": "apartment"
 }

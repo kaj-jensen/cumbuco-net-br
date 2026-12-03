@@ -30,10 +30,38 @@ test('villa categories include former houses and keep apartment navigation',asyn
  await page.goto('/listings/villa/');
  await expect(page.locator('h1')).toHaveText('Villas em Cumbuco.');
  await expect(page.getByRole('heading',{name:'Dunas Village Cumbuco',exact:true})).toBeVisible();
- await expect(page.locator('.card .type')).toHaveText(['Villa', 'Villa', 'Villa']);
+ await expect(page.locator('.card .type')).toHaveText(['Villa', 'Villa', 'Villa', 'Villa', 'Villa']);
  const redirected=await request.get('/listings/house/',{maxRedirects:0});
  expect(redirected.status()).toBe(301);
  expect(redirected.headers().location).toContain('/listings/villa/');
  await page.goto('/listings/apartment/');
  await expect(page.locator('h1')).toContainText('Apartamentos');
+});
+
+
+test('shared catalogue and language switch cover every published property',async({page})=>{
+ test.setTimeout(120000);
+ const {readFileSync}=await import('node:fs');
+ const catalogue=JSON.parse(readFileSync('src/config/property-catalogue.json','utf8'));
+ const otherLanguage='en';
+ await page.goto('/');
+ await expect(page.locator('.property-grid .card h3 a')).toHaveCount(12);
+ await expect(page.locator('.featured-label, .card--featured')).toHaveCount(0);
+ await expect(page.locator('.language-switch')).toBeVisible();
+ await expect(page.locator('.language-switch')).toHaveText('EN');
+ await page.goto('/properties/');
+ const links=await page.locator('.property-grid .card h3 a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+ expect(links).toEqual(catalogue.map(item=>`/properties/${item.pt}/`));
+ await page.goto('/contact-cumbuco-rentals/');
+ await expect(page.locator('select[name=propertyChoice] option[value]:not([value=""])')).toHaveCount(12);
+ for(const item of catalogue){
+  const response=await page.goto(`/properties/${item.pt}/`);expect(response.status()).toBe(200);
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('.language-switch')).toBeVisible();
+  await expect(page.locator('.language-switch')).toHaveAttribute('href',`https://www.cumbuco.net/properties/${item[otherLanguage]}/`);
+  await expect(page.locator('link[rel=alternate][hreflang="en"]')).toHaveAttribute('href',`https://www.cumbuco.net/properties/${item[otherLanguage]}/`);
+  const hero=page.locator('.gallery img').first();
+  await expect.poll(()=>hero.evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth+1)).toBe(true);
+ }
 });

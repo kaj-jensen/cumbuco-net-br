@@ -1,11 +1,11 @@
 {
-  "canonical": "https://www.cumbuco.net/properties/dream-village-302-v/",
+  "canonical": "https://www.cumbuco.net.br/properties/dream-village-302-v/",
   "coordinates": {
     "latitude": -3.624346,
     "longitude": -38.732941
   },
-  "descriptionHtml": "<p>Cumbuco Dream Village 302-V is situated on first floor and is composed of 84 square meters (including veranda) with two bedrooms (one suite) with private bathroom, and one social bathroom.</p>\n<p>Kitchen with washing machine, living-room and beautiful veranda with hammocks, chairs and table to enjoy the evening dinner or a cold drink. From the veranda you have a beautiful view of the ocean, the beach and the garden area of the Dream Village condominium.</p>\n<p>Included in the rental: Bed-linen and towels for 4 persons. 2 sets enough for one change. Gas and free WiFi.</p>\n<p><strong>Additional costs:</strong> Electricity and optional services may be charged separately. We will confirm all costs before booking.</p>\n<p>The Cumbuco Dream Village condominium is located some 100 meters from the village of Cumbuco right on the beach.</p>",
-  "descriptionText": "Cumbuco Dream Village 302-V is situated on first floor and is composed of 84 square meters (including veranda) with two bedrooms (one suite) with private bathroom, and one social bathroom. Kitchen with washing machine, living-room and beautiful veranda with hammocks, chairs and table to enjoy the evening dinner or a cold drink. From the veranda you have a beautiful view of the ocean, the beach and the garden area of the Dream Village condominium. Included in the rental: Bed-linen and towels for 4 persons. 2 sets enough for one change. Gas and free WiFi. Additional costs: Electricity and optional services may be charged separately. We will confirm all costs before booking. The Cumbuco Dream Village condominium is located some 100 meters from the village of Cumbuco right on the beach.",
+  "descriptionHtml": "<p>O Dream Village 302-V fica no primeiro andar e possui 84 m², incluindo a varanda. São dois quartos, sendo uma suíte, e um banheiro social.</p>\n<p>A cozinha conta com máquina de lavar. A sala e a varanda com redes, cadeiras e mesa oferecem espaço para relaxar, jantar ou apreciar a vista do mar, da praia e do jardim do condomínio.</p>\n<p>Estão incluídos roupa de cama e toalhas para quatro pessoas, com dois conjuntos para uma troca, além de gás e Wi-Fi. Para roupas de cama ou toalhas adicionais, consulte as condições antes da reserva.</p>\n<p>A ocupação máxima é de quatro adultos e duas crianças de até seis anos. Energia elétrica e serviços opcionais podem ser cobrados separadamente; todos os custos serão confirmados antes da reserva.</p>\n<p>O condomínio Dream Village fica de frente para a praia, a aproximadamente 100 metros da vila de Cumbuco.</p>",
+  "descriptionText": "O Dream Village 302-V fica no primeiro andar e possui 84 m², incluindo a varanda. São dois quartos, sendo uma suíte, e um banheiro social. A cozinha conta com máquina de lavar. A sala e a varanda com redes, cadeiras e mesa oferecem espaço para relaxar, jantar ou apreciar a vista do mar, da praia e do jardim do condomínio. Estão incluídos roupa de cama e toalhas para quatro pessoas, com dois conjuntos para uma troca, além de gás e Wi-Fi. Para roupas de cama ou toalhas adicionais, consulte as condições antes da reserva. A ocupação máxima é de quatro adultos e duas crianças de até seis anos. Energia elétrica e serviços opcionais podem ser cobrados separadamente; todos os custos serão confirmados antes da reserva. O condomínio Dream Village fica de frente para a praia, a aproximadamente 100 metros da vila de Cumbuco.",
   "details": {
     "Bathrooms": "2",
     "Bedrooms": "2",
@@ -20,16 +20,16 @@
     "Rooms": "2"
   },
   "features": [
-    "Kitchen",
+    "Cozinha",
     "TV",
-    "Pool",
-    "Free Parking on Premises",
-    "Wireless Internet",
-    "Air Conditioner",
-    "24 hour entrance guard",
-    "Laundry machine",
-    "Hammocks",
-    "Children pool"
+    "Piscina",
+    "Estacionamento",
+    "Wi-Fi",
+    "Ar-condicionado",
+    "Portaria 24 horas",
+    "Máquina de lavar",
+    "Redes",
+    "Piscina infantil"
   ],
   "gallery": [
     {
@@ -109,10 +109,10 @@
   "postId": "2147",
   "reservedDates": [],
   "seo": {
-    "description": "Dream Village Cumbuco apartment 302-V is a two bed room apartment with kitchen laundry machine, bedrooms with air condition and a veranda with ocean view.",
+    "description": "Apartamento de dois quartos no Dream Village, com varanda e vista para o mar, piscinas no condomínio, Wi-Fi e cozinha equipada. Consulte disponibilidade.",
     "modified": "2026-09-10T10:00:00.000Z",
     "ogImage": "https://www.cumbuco.net/wp-content/uploads/2017/05/IMG_4361.jpg",
-    "title": "Dream Village 302-V - Vacation Rentals Cumbuco"
+    "title": "Dream Village 302-V | Aluguel em Cumbuco"
   },
   "slug": "dream-village-302-v",
   "taxonomy": [
@@ -127,7 +127,7 @@
   ],
   "title": "Dream Village 302-V",
   "youtubeId": "CSxz4UC0054",
-  "legacyUrl": "https://www.cumbuco.net/properties/dream-village-302-v/",
+  "legacyUrl": "https://www.cumbuco.net.br/properties/dream-village-302-v/",
   "propertyType": "apartment",
   "rentalType": "apartment",
   "occupancyLabel": "Máximo de 4 adultos e 2 crianças de até 6 anos"

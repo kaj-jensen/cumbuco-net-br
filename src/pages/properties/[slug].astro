@@ -107,7 +107,7 @@ const propertyStructuredData = [
     <div class="shell">
       <p class="eyebrow">{typeLabel} · Cumbuco, Ceará</p>
       <div class="title-row"><h1>{p.title}</h1><a class="button" href="#enquire" data-track="availability_jump" data-track-property={p.slug} data-track-source="hero_consult">Consultar este imóvel</a></div>
-      <ul class="quick-facts"><li>{p.occupancyLabel ?? `${p.metrics.guests} hóspedes`}</li><li>{p.metrics.bedrooms} quartos</li><li>{p.metrics.baths} banheiros</li><li>{p.gallery.length} fotos</li></ul>
+      <ul class="quick-facts">{p.metrics.guests != null && <li>{p.occupancyLabel ?? `${p.metrics.guests} hóspedes`}</li>}<li>{p.metrics.bedrooms} quartos</li>{p.metrics.baths != null && <li>{p.metrics.baths} banheiros</li>}<li>{p.gallery.length} fotos</li></ul>
       {p.slug.startsWith("dream-village-") && <DreamVillageOccupancy />}
     </div>
   </section>
@@ -194,11 +194,13 @@ const propertyStructuredData = [
           <dl>
             <div><dt>Tipo</dt><dd>{typeLabel}</dd></div>
             <div><dt>Quartos</dt><dd>{p.metrics.bedrooms}</dd></div>
-            <div><dt>Banheiros</dt><dd>{p.metrics.baths}</dd></div>
-            <div><dt>Hóspedes</dt><dd>{p.occupancyLabel ?? p.metrics.guests}</dd></div>
+            {p.metrics.baths != null && <div><dt>Banheiros</dt><dd>{p.metrics.baths}</dd></div>}
+            <div><dt>Hóspedes</dt><dd>{p.occupancyLabel ?? p.metrics.guests ?? "Consulte-nos"}</dd></div>
+            {p.details.Beds && <div><dt>Camas</dt><dd>{p.details.Beds}</dd></div>}
             {p.details["Property Size"] && <div><dt>Área</dt><dd>{p.details["Property Size"]}</dd></div>}
           </dl>
         </div>
+        {p.slug === "casa-jardim-das-palmeiras" && p.coordinates && <p><a href={`https://www.google.com/maps?q=${p.coordinates.latitude},${p.coordinates.longitude}`} target="_blank" rel="noopener noreferrer">Ver localização no Google Maps</a></p>}
         <div class="amenities">
           <h2>Comodidades</h2>
           <ul>{p.features.map((feature) => <li>{feature}</li>)}</ul>
