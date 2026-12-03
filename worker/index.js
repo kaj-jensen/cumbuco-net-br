@@ -568,7 +568,9 @@ async function availability(request, env, context) {
     if (!response.ok) return json({ error: "The calendar feed could not be loaded." }, 502);
     reservedDates = keepBookingHorizon(parseReservedDates(await response.text()));
   } else {
-    const response = await fetch(`${SHARED_AVAILABILITY_ORIGIN}/api/availability?property=${encodeURIComponent(property)}`);
+    // The localized listing URL differs from the source calendar identifier.
+    const sharedProperty = property === "dunas-village-cumbuco" ? "dunas-village" : property;
+    const response = await fetch(`${SHARED_AVAILABILITY_ORIGIN}/api/availability?property=${encodeURIComponent(sharedProperty)}`);
     if (!response.ok) return json({ property, live: false }, 200, "public, max-age=300, s-maxage=900");
     const shared = await response.json();
     if (shared?.live === false || !Array.isArray(shared.reservedDates)) {
