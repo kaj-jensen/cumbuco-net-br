@@ -201,7 +201,7 @@ const propertyStructuredData = [
             {p.details["Property Size"] && <div><dt>Área</dt><dd>{p.details["Property Size"]}</dd></div>}
           </dl>
         </div>
-        {p.slug === "casa-jardim-das-palmeiras" && p.coordinates && <p><a href={`https://www.google.com/maps?q=${p.coordinates.latitude},${p.coordinates.longitude}`} target="_blank" rel="noopener noreferrer">Ver localização no Google Maps</a></p>}
+        {["casa-jardim-das-palmeiras", "jardim-reale-cumbuco"].includes(p.slug) && p.coordinates && <p><a href={`https://www.google.com/maps?q=${p.coordinates.latitude},${p.coordinates.longitude}`} target="_blank" rel="noopener noreferrer">Ver localização no Google Maps</a></p>}
         <div class="amenities">
           <h2>Comodidades</h2>
           <ul>{p.features.map((feature) => <li>{feature}</li>)}</ul>

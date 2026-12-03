@@ -37,7 +37,10 @@
     "Frente Mar",
     "TV a Cabo"
   ],
-  "coordinates": null,
+  "coordinates": {
+    "latitude": -3.6287353,
+    "longitude": -38.7227435
+  },
   "youtubeId": null,
   "gallery": [
     {
