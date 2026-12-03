@@ -35,11 +35,12 @@ const REPORT_FROM = { email: "reports@cumbuco.net.br", name: "Cumbuco Aluguéis"
 const SHARED_AVAILABILITY_ORIGIN = "https://www.cumbuco.net";
 const REDIRECT_HOSTNAMES = new Set(["cumbuco.com.br", "www.cumbuco.com.br"]);
 const LEGACY_PATH_REDIRECTS = new Map([
+  ["/listings/house/", "/listings/villa/"],
   ["/action/apartment/", "/listings/apartment/"],
   ["/apartamentos/", "/listings/apartment/"],
-  ["/casas/", "/listings/house/"],
+  ["/casas/", "/listings/villa/"],
   ["/listings/apartamento/", "/listings/apartment/"],
-  ["/listings/casa/", "/listings/house/"],
+  ["/listings/casa/", "/listings/villa/"],
   ["/action/imovel/", "/properties/"],
   ["/area/cumbuco/", "/properties/"],
   ["/cumbuco/", "/city/cumbuco/"],

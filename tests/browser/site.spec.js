@@ -19,3 +19,21 @@ test('private workspace rejects anonymous and forged identities',async({page,req
  expect([302,303,403]).toContain(r.status());if(r.status()===403)expect(await r.text()).toContain('Sign in through Cloudflare Access');else expect(new URL(r.headers().location,baseURL).hostname).toMatch(/\.cloudflareaccess\.com$/);
  await page.goto('/');await expect(page.locator('body')).toContainText(/Sign in|email|Access/i);await page.screenshot({path:test.info().outputPath('access-boundary.png')});
 });
+
+
+test('villa categories include former houses and keep apartment navigation',async({page,request})=>{
+ await page.goto('/');
+ await expect(page.locator('.type-grid a')).toHaveCount(2);
+ await expect(page.locator('.type-grid')).toContainText('Villas');
+ await expect(page.locator('.type-grid')).toContainText('Apartamentos');
+ await expect(page.locator('a[href="/listings/house/"]')).toHaveCount(0);
+ await page.goto('/listings/villa/');
+ await expect(page.locator('h1')).toHaveText('Villas em Cumbuco.');
+ await expect(page.getByRole('heading',{name:'Dunas Village Cumbuco',exact:true})).toBeVisible();
+ await expect(page.locator('.card .type')).toHaveText(['Villa', 'Villa', 'Villa']);
+ const redirected=await request.get('/listings/house/',{maxRedirects:0});
+ expect(redirected.status()).toBe(301);
+ expect(redirected.headers().location).toContain('/listings/villa/');
+ await page.goto('/listings/apartment/');
+ await expect(page.locator('h1')).toContainText('Apartamentos');
+});

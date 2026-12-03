@@ -1,3 +1,5 @@
+/listings/house/ /listings/villa/ 301
+/listings/house /listings/villa/ 301
 /page/2/ /properties/ 301
 /page/2 /properties/ 301
 /properties/beach-sun-cumbuco-2/ /properties/beach-sun-cumbuco/ 301
@@ -14,7 +16,7 @@
 /termos-e-condicoes/ /terms-and-conditions/ 301
 /cumbuco-kitesurf/ /city/cumbuco/kiteboarding/ 301
 /apartamentos/ /listings/apartment/ 301
-/casas/ /listings/house/ 301
+/casas/ /listings/villa/ 301
 /listings/apartamento/ /listings/apartment/ 301
-/listings/casa/ /listings/house/ 301
+/listings/casa/ /listings/villa/ 301
 /properties/dunas-village/ /properties/dunas-village-cumbuco/ 301

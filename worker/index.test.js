@@ -407,3 +407,12 @@ test("accepts aggregate organic entry events", async () => {
   assert.equal(response.status, 204);
   assert.deepEqual(points[0].blobs, ["organic_entry", "none", "/casas-de-praia-cumbuco/", "google"]);
 });
+
+
+test("former house categories redirect directly to villas", async () => {
+  for (const path of ['/listings/house', '/listings/house/', '/casas/', '/listings/casa/']) {
+    const response = await worker.fetch(new Request(`https://www.cumbuco.net.br${path}?utm_source=category`), env, context);
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get("location"), "https://www.cumbuco.net.br/listings/villa/");
+  }
+});
