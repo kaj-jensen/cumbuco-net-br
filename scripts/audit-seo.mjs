@@ -70,6 +70,13 @@ for (const file of await htmlFiles(root)) {
     }
   }
 
+  for (const item of graph.filter((item) => item["@type"] === "VacationRental")) {
+    if (!item.geo || !Number.isFinite(item.geo.latitude) || !Number.isFinite(item.geo.longitude)) issues.push(`${path}: vacation rental requires confirmed coordinates`);
+    if (!Number.isInteger(item.containsPlace?.occupancy?.value) || item.containsPlace.occupancy.value < 1) issues.push(`${path}: vacation rental requires confirmed guest capacity`);
+    if (!Array.isArray(item.image) || item.image.length < 8) issues.push(`${path}: vacation rental rich results require at least eight original property images`);
+    if (!["EntirePlace", "PrivateRoom", "SharedRoom"].includes(item.containsPlace?.additionalType)) issues.push(`${path}: invalid accommodation enum`);
+    if (!["Apartment", "Villa", "House"].includes(item.additionalType)) issues.push(`${path}: invalid vacation rental enum`);
+  }
   const types = collectTypes(graph);
   for (const required of ["WebSite", "WebPage", "LodgingBusiness"]) {
     if (!(required === "WebPage" ? ["WebPage", "AboutPage", "ContactPage", "CollectionPage"].some((type) => types.has(type)) : types.has(required))) issues.push(`${path}: missing ${required} structured data`);

@@ -65,3 +65,19 @@ test('shared catalogue and language switch cover every published property',async
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth+1)).toBe(true);
  }
 });
+
+
+test('every sitemap page renders without script errors or mobile overflow', async ({page,request}) => {
+ test.setTimeout(180000);
+ const sitemap=await request.get('/sitemap.xml');expect(sitemap.status()).toBe(200);
+ const urls=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+ const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ for(const path of urls){
+  const response=await page.goto(path);expect(response.status(),path).toBe(200);
+  await expect(page.locator('h1'),path).toHaveCount(1);
+  await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' horizontal overflow').toBe(true);
+  for(const block of await page.locator('script[type="application/ld+json"]').all()){const text=await block.textContent();expect(()=>JSON.parse(text)).not.toThrow();}
+ }
+ expect(errors).toEqual([]);
+});

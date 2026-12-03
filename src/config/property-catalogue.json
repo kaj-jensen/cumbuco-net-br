@@ -2,61 +2,73 @@
   {
     "id": "beach-sun-cumbuco",
     "en": "beach-sun-cumbuco",
-    "pt": "beach-sun-cumbuco"
+    "pt": "beach-sun-cumbuco",
+    "identifier": "2108"
   },
   {
     "id": "breezes-cumbuco",
     "en": "breezes-cumbuco",
-    "pt": "breezes-cumbuco"
+    "pt": "breezes-cumbuco",
+    "identifier": "2413"
   },
   {
     "id": "casa-chick",
     "en": "casa-chick",
-    "pt": "casa-chick"
+    "pt": "casa-chick",
+    "identifier": "2459"
   },
   {
     "id": "casa-jardim-das-palmeiras",
     "en": "casa-jardim-das-palmeiras",
-    "pt": "casa-jardim-das-palmeiras"
+    "pt": "casa-jardim-das-palmeiras",
+    "identifier": "casa-jardim-das-palmeiras"
   },
   {
     "id": "casa-maria-flor-cumbuco",
     "en": "casa-maria-flor-cumbuco",
-    "pt": "casa-maria-flor-cumbuco"
+    "pt": "casa-maria-flor-cumbuco",
+    "identifier": "2701"
   },
   {
     "id": "dream-village-301-h",
     "en": "dream-village-301-h",
-    "pt": "dream-village-301-h"
+    "pt": "dream-village-301-h",
+    "identifier": "2286"
   },
   {
     "id": "dream-village-301-v",
     "en": "dream-village-301-v",
-    "pt": "dream-village-301-v"
+    "pt": "dream-village-301-v",
+    "identifier": "2542"
   },
   {
     "id": "dream-village-302-v",
     "en": "dream-village-302-v",
-    "pt": "dream-village-302-v"
+    "pt": "dream-village-302-v",
+    "identifier": "2147"
   },
   {
     "id": "dream-village-401-h",
     "en": "dream-village-401-h",
-    "pt": "dream-village-401-h"
+    "pt": "dream-village-401-h",
+    "identifier": "1954"
   },
   {
     "id": "dunas-village",
     "en": "dunas-village",
-    "pt": "dunas-village-cumbuco"
+    "pt": "dunas-village-cumbuco",
+    "identifier": "1975"
   },
   {
     "id": "jardim-reale-cumbuco",
     "en": "jardim-reale-cumbuco",
-    "pt": "jardim-reale-cumbuco"
+    "pt": "jardim-reale-cumbuco",
+    "identifier": "8721"
   },
   {
     "id": "villa-branca",
     "en": "villa-branca",
-    "pt": "villa-branca"
+    "pt": "villa-branca",
+    "identifier": "1892"
   }
 ]
