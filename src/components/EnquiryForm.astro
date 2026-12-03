@@ -85,10 +85,29 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAA
   </div>
 </form>
 
-{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-
 <script>
+  function loadTurnstile() {
+    if (document.querySelector('script[src="https://challenges.cloudflare.com/turnstile/v0/api.js"]')) return;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true;
+    document.head.appendChild(script);
+  }
   document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach((form) => {
+    if (form.querySelector('.cf-turnstile')) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            loadTurnstile();
+          }
+        }, { rootMargin: '500px' });
+        observer.observe(form);
+      } else {
+        loadTurnstile();
+      }
+      form.addEventListener('focusin', loadTurnstile, { once: true });
+    }
     const arrival = form.elements.namedItem('arrival') as HTMLInputElement;
     const departure = form.elements.namedItem('departure') as HTMLInputElement;
     const guests = form.elements.namedItem('guests') as HTMLInputElement;
