@@ -103,7 +103,7 @@ const propertyStructuredData = [
 ];
 ---
 
-<BaseLayout title={p.seo.title || p.title} description={p.seo.description} canonical={`/properties/${p.slug}/`} image={p.gallery[0].src} imageAlt={`${p.title} para aluguel por temporada em Cumbuco`} structuredData={propertyStructuredData} analyticsProperty={p.slug}>
+<BaseLayout title={p.seo.title || p.title} description={p.seo.description} canonical={`/properties/${p.slug}/`} image={p.gallery[0].src} imageAlt={`${p.title} para aluguel por temporada em Cumbuco`} structuredData={propertyStructuredData} analyticsProperty={p.slug} preloadImage={p.gallery[0].srcset ? undefined : optimizedHero.avif}>
   <section class="property-head">
     <div class="shell">
       <p class="eyebrow">{typeLabel} · Cumbuco, Ceará</p>
