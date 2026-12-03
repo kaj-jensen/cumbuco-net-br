@@ -6,12 +6,12 @@
   "legacyUrl": "https://www.cumbuco.net.br/properties/casa-jardim-das-palmeiras/",
   "seo": {
     "title": "Casa Jardim das Palmeiras | Aluguel em Cumbuco",
-    "description": "Villa com quatro quartos, cinco camas de casal, piscina, jardim com palmeiras, churrasqueira, cozinha equipada, Wi-Fi e estacionamento em Cumbuco.",
+    "description": "Villa para até 10 pessoas, com quatro quartos, cinco camas de casal, piscina, jardim, churrasqueira, cozinha equipada, Wi-Fi e estacionamento em Cumbuco.",
     "modified": "2026-12-02T21:00:00-03:00",
     "ogImage": "https://www.cumbuco.net/images/properties/casa-jardim-das-palmeiras/originals/house-and-swimming-pool.jpg"
   },
-  "descriptionHtml": "<p>Casa Jardim das Palmeiras é uma villa de quatro quartos em Cumbuco, com piscina, jardim com palmeiras e área coberta para refeições ao ar livre. A varanda oferece um espaço tranquilo para aproveitar o jardim.</p>\n<p>A villa conta com cinco camas de casal distribuídas em quatro quartos, com possibilidade de acrescentar camas de solteiro mediante consulta. Todos os quartos têm ventilador. São fornecidos lençóis, travesseiros e fronhas.</p>\n<p>Cozinha e área de deck equipadas, churrasqueira, Wi-Fi e estacionamento no local completam a estrutura para aproveitar a estadia em grupo.</p>\n<p>Entre em contato para receber uma cotação e confirmar a disponibilidade, o número máximo de hóspedes, as camas adicionais e as condições de reserva.</p>",
-  "descriptionText": "Casa Jardim das Palmeiras é uma villa de quatro quartos em Cumbuco, com piscina, jardim com palmeiras e área coberta para refeições ao ar livre. A varanda oferece um espaço tranquilo para aproveitar o jardim. A villa conta com cinco camas de casal distribuídas em quatro quartos, com possibilidade de acrescentar camas de solteiro mediante consulta. Todos os quartos têm ventilador. São fornecidos lençóis, travesseiros e fronhas. Cozinha e área de deck equipadas, churrasqueira, Wi-Fi e estacionamento no local completam a estrutura para aproveitar a estadia em grupo. Entre em contato para receber uma cotação e confirmar a disponibilidade, o número máximo de hóspedes, as camas adicionais e as condições de reserva.",
+  "descriptionHtml": "<p>Casa Jardim das Palmeiras é uma villa de quatro quartos para até 10 pessoas em Cumbuco, com piscina, jardim com palmeiras e área coberta para refeições ao ar livre. A varanda oferece um espaço tranquilo para aproveitar o jardim.</p>\n<p>A villa conta com cinco camas de casal distribuídas em quatro quartos, com possibilidade de acrescentar camas de solteiro mediante consulta. Todos os quartos têm ventilador. São fornecidos lençóis, travesseiros e fronhas.</p>\n<p>Cozinha e área de deck equipadas, churrasqueira, Wi-Fi e estacionamento no local completam a estrutura para aproveitar a estadia em grupo.</p>\n<p>Entre em contato para receber uma cotação e confirmar a disponibilidade, as camas adicionais e as condições de reserva.</p>",
+  "descriptionText": "Casa Jardim das Palmeiras é uma villa de quatro quartos para até 10 pessoas em Cumbuco, com piscina, jardim com palmeiras e área coberta para refeições ao ar livre. A varanda oferece um espaço tranquilo para aproveitar o jardim. A villa conta com cinco camas de casal distribuídas em quatro quartos, com possibilidade de acrescentar camas de solteiro mediante consulta. Todos os quartos têm ventilador. São fornecidos lençóis, travesseiros e fronhas. Cozinha e área de deck equipadas, churrasqueira, Wi-Fi e estacionamento no local completam a estrutura para aproveitar a estadia em grupo. Entre em contato para receber uma cotação e confirmar a disponibilidade, as camas adicionais e as condições de reserva.",
   "propertyType": "villa",
   "rentalType": "entire-home",
   "taxonomy": [
@@ -27,7 +27,7 @@
   "metrics": {
     "bedrooms": 4,
     "baths": null,
-    "guests": null
+    "guests": 10
   },
   "details": {
     "Bedrooms": "4",
