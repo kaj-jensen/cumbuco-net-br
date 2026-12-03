@@ -81,3 +81,15 @@ test('every sitemap page renders without script errors or mobile overflow', asyn
  }
  expect(errors).toEqual([]);
 });
+
+
+test('enquiry security loads near the form without delaying property photos', async ({page}) => {
+ const requests=[];page.on('request',r=>{if(r.url()==='https://challenges.cloudflare.com/turnstile/v0/api.js')requests.push(r.url());});
+ await page.goto('/properties/villa-branca/');
+ await expect(page.locator('.gallery img').first()).toBeVisible();
+ expect(requests).toHaveLength(0);
+ await page.locator('[data-enquiry-form]').scrollIntoViewIfNeeded();
+ await expect.poll(()=>requests.length).toBe(1);
+ await page.locator('input[name=arrival]').focus();
+ expect(requests).toHaveLength(1);
+});
