@@ -1,4 +1,5 @@
 ---
+import { alternateLanguageUrl } from "../config/localization";
 import { site } from "../config/site";
 ---
 
@@ -32,7 +33,7 @@ import { site } from "../config/site";
       </ul>
     </nav>
 
-    <a class="language-switch" href="https://www.cumbuco.net/" hreflang="en" lang="en" aria-label="View the English website">EN</a>
+    <a class="language-switch" href={alternateLanguageUrl(Astro.url.pathname)} hreflang="en" lang="en" aria-label="View the English website">EN</a>
     <a class="header-cta" href="/contact-cumbuco-rentals/">Planeje sua estadia</a>
 
     <details class="mobile-menu">

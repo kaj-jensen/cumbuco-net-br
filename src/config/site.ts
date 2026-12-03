@@ -1,3 +1,4 @@
+import catalogue from "./property-catalogue.json";
 export const site = {
   name: "Cumbuco Aluguéis por Temporada",
   shortName: "Cumbuco Aluguéis",
@@ -46,34 +47,13 @@ export const site = {
 
 export type PropertyType = "apartment" | "house" | "villa";
 
-// Launch catalogue: preserves every property currently published on cumbuco.net.br.
-// English-only additions remain in source for owner review but are not rendered yet.
-export const brazilianPropertySlugs = new Set([
-  "beach-sun-cumbuco",
-  "casa-chick",
-  "dream-village-301-h",
-  "dream-village-301-v",
-  "dream-village-401-h",
-  "dunas-village-cumbuco",
-  "jardim-reale-cumbuco",
-  "villa-branca",
-]);
 
-export const propertyDisplayOrder = [
-  "villa-branca",
-  "casa-chick",
-  "dream-village-301-v",
-  "dunas-village-cumbuco",
-  "dream-village-401-h",
-  "jardim-reale-cumbuco",
-  "dream-village-301-h",
-  "beach-sun-cumbuco",
-] as const;
-
+// Both language sites use the same approved property identities and order.
+export const propertyDisplayOrder = catalogue.map((property) => property.pt);
+export const publishedPropertySlugs = new Set(propertyDisplayOrder);
 export const comparePropertyEntries = (a: any, b: any) => {
   const aSlug = a.data?.slug ?? a.slug;
   const bSlug = b.data?.slug ?? b.slug;
-  const aIndex = propertyDisplayOrder.indexOf(aSlug);
-  const bIndex = propertyDisplayOrder.indexOf(bSlug);
-  return (aIndex < 0 ? Number.MAX_SAFE_INTEGER : aIndex) - (bIndex < 0 ? Number.MAX_SAFE_INTEGER : bIndex);
+  return propertyDisplayOrder.indexOf(aSlug) - propertyDisplayOrder.indexOf(bSlug);
 };
+export const brazilianPropertySlugs = publishedPropertySlugs;

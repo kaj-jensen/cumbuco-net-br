@@ -12,9 +12,9 @@ for (const [slug, expected] of Object.entries(manifest.properties)) {
     guests: property.metrics?.guests,
     bedrooms: property.metrics?.bedrooms,
     baths: property.metrics?.baths,
-    size: property.details?.["Property Size"],
-    checkIn: property.details?.["Check-in Hour"],
-    checkOut: property.details?.["Check-Out Hour"],
+    size: property.details?.["Property Size"] ?? null,
+    checkIn: property.details?.["Check-in Hour"] ?? null,
+    checkOut: property.details?.["Check-Out Hour"] ?? null,
   };
 
   for (const key of ["guests", "bedrooms", "baths", "size", "checkIn", "checkOut"]) {

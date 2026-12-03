@@ -1,0 +1,139 @@
+{
+  "slug": "casa-jardim-das-palmeiras",
+  "postId": "casa-jardim-das-palmeiras",
+  "title": "Casa Jardim das Palmeiras",
+  "canonical": "https://www.cumbuco.net.br/properties/casa-jardim-das-palmeiras/",
+  "legacyUrl": "https://www.cumbuco.net.br/properties/casa-jardim-das-palmeiras/",
+  "seo": {
+    "title": "Casa Jardim das Palmeiras | Aluguel em Cumbuco",
+    "description": "Villa com quatro quartos, cinco camas de casal, piscina, jardim com palmeiras, churrasqueira, cozinha equipada, Wi-Fi e estacionamento em Cumbuco.",
+    "modified": "2026-12-02T21:00:00-03:00",
+    "ogImage": "https://www.cumbuco.net/images/properties/casa-jardim-das-palmeiras/originals/house-and-swimming-pool.jpg"
+  },
+  "descriptionHtml": "<p>Casa Jardim das Palmeiras é uma villa de quatro quartos em Cumbuco, com piscina, jardim com palmeiras e área coberta para refeições ao ar livre. A varanda oferece um espaço tranquilo para aproveitar o jardim.</p>\n<p>A villa conta com cinco camas de casal distribuídas em quatro quartos, com possibilidade de acrescentar camas de solteiro mediante consulta. Todos os quartos têm ventilador. São fornecidos lençóis, travesseiros e fronhas.</p>\n<p>Cozinha e área de deck equipadas, churrasqueira, Wi-Fi e estacionamento no local completam a estrutura para aproveitar a estadia em grupo.</p>\n<p>Entre em contato para receber uma cotação e confirmar a disponibilidade, o número máximo de hóspedes, as camas adicionais e as condições de reserva.</p>",
+  "descriptionText": "Casa Jardim das Palmeiras é uma villa de quatro quartos em Cumbuco, com piscina, jardim com palmeiras e área coberta para refeições ao ar livre. A varanda oferece um espaço tranquilo para aproveitar o jardim. A villa conta com cinco camas de casal distribuídas em quatro quartos, com possibilidade de acrescentar camas de solteiro mediante consulta. Todos os quartos têm ventilador. São fornecidos lençóis, travesseiros e fronhas. Cozinha e área de deck equipadas, churrasqueira, Wi-Fi e estacionamento no local completam a estrutura para aproveitar a estadia em grupo. Entre em contato para receber uma cotação e confirmar a disponibilidade, o número máximo de hóspedes, as camas adicionais e as condições de reserva.",
+  "propertyType": "villa",
+  "rentalType": "entire-home",
+  "taxonomy": [
+    {
+      "label": "Entire home",
+      "url": "https://www.cumbuco.net/action/entire-home/"
+    },
+    {
+      "label": "Villa",
+      "url": "https://www.cumbuco.net/listings/villa/"
+    }
+  ],
+  "metrics": {
+    "bedrooms": 4,
+    "baths": null,
+    "guests": null
+  },
+  "details": {
+    "Bedrooms": "4",
+    "Beds": "5 camas de casal; camas de solteiro mediante consulta",
+    "City": "Cumbuco",
+    "Country": "Brazil"
+  },
+  "features": [
+    "Cozinha",
+    "Piscina",
+    "Estacionamento",
+    "Wi-Fi",
+    "Ventilador",
+    "Churrasqueira",
+    "Roupa de cama"
+  ],
+  "coordinates": {
+    "latitude": -3.6366454406499673,
+    "longitude": -38.70852125582138
+  },
+  "youtubeId": null,
+  "gallery": [
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/house-and-swimming-pool.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 1",
+      "width": 1280,
+      "height": 960,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/house-and-swimming-pool-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/house-and-swimming-pool-960.webp 960w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/pool-and-palm-garden.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 2",
+      "width": 1280,
+      "height": 960,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/pool-and-palm-garden-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/pool-and-palm-garden-960.webp 960w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/upstairs-balcony.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 3",
+      "width": 1280,
+      "height": 960,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/upstairs-balcony-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/upstairs-balcony-960.webp 960w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/outdoor-kitchen-and-dining.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 4",
+      "width": 1600,
+      "height": 1200,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/outdoor-kitchen-and-dining-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/outdoor-kitchen-and-dining-960.webp 960w, /images/properties/casa-jardim-das-palmeiras/originals/outdoor-kitchen-and-dining-1440.webp 1440w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/bedroom-with-fan.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 5",
+      "width": 1600,
+      "height": 1200,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/bedroom-with-fan-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/bedroom-with-fan-960.webp 960w, /images/properties/casa-jardim-das-palmeiras/originals/bedroom-with-fan-1440.webp 1440w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/double-bedroom-balcony.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 6",
+      "width": 1200,
+      "height": 1600,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/double-bedroom-balcony-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/double-bedroom-balcony-960.webp 960w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/bedroom-two-double-beds.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 7",
+      "width": 1200,
+      "height": 1600,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/bedroom-two-double-beds-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/bedroom-two-double-beds-960.webp 960w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/covered-barbecue-area.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 8",
+      "width": 1600,
+      "height": 1200,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/covered-barbecue-area-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/covered-barbecue-area-960.webp 960w, /images/properties/casa-jardim-das-palmeiras/originals/covered-barbecue-area-1440.webp 1440w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/wooden-bed-bedroom.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 9",
+      "width": 1200,
+      "height": 1600,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/wooden-bed-bedroom-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/wooden-bed-bedroom-960.webp 960w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/bedroom-door-and-fan.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 10",
+      "width": 1600,
+      "height": 1200,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/bedroom-door-and-fan-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/bedroom-door-and-fan-960.webp 960w, /images/properties/casa-jardim-das-palmeiras/originals/bedroom-door-and-fan-1440.webp 1440w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/bathroom-shower.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 11",
+      "width": 1200,
+      "height": 1600,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/bathroom-shower-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/bathroom-shower-960.webp 960w"
+    },
+    {
+      "src": "/images/properties/casa-jardim-das-palmeiras/originals/bathroom-and-window.jpg",
+      "alt": "Casa Jardim das Palmeiras, foto 12",
+      "width": 1200,
+      "height": 1600,
+      "srcset": "/images/properties/casa-jardim-das-palmeiras/originals/bathroom-and-window-480.webp 480w, /images/properties/casa-jardim-das-palmeiras/originals/bathroom-and-window-960.webp 960w"
+    }
+  ],
+  "reservedDates": []
+}

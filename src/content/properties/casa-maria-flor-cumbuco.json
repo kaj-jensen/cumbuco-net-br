@@ -1,11 +1,11 @@
 {
-  "canonical": "https://www.cumbuco.net/properties/casa-maria-flor-cumbuco/",
+  "canonical": "https://www.cumbuco.net.br/properties/casa-maria-flor-cumbuco/",
   "coordinates": {
     "latitude": -3.624909,
     "longitude": -38.735803
   },
-  "descriptionHtml": "<p>Casa Maria Flor Cumbuco is located on the central avenue one block from Cumbuco beach near the village with restaurants, bars and shops.</p>\n<p>This beautiful and well decorated house offers 4 suites all with air conditioning and new queen-size beds. The rooms are spacious, all with closets and bathrooms with shower.</p>\n<p>A large living room and kitchen fully equipped with the necessities for an excellent stay.</p>\n<p>Casa Maria Flor has a large leisure area with a soccer &amp; volleyball field, sauna, pool table and a large swimming pool.</p>\n<p>Next to the pool area there is a large relax area with a bar and barbecue grill and a pool table. Here you can count on the help of the local caretaker gaucho to prepare your barbecue Brazilian style and prepare drinks.</p>",
-  "descriptionText": "Casa Maria Flor Cumbuco is located on the central avenue one block from Cumbuco beach near the village with restaurants, bars and shops. This beautiful and well decorated house offers 4 suites all with air conditioning and new queen-size beds. The rooms are spacious, all with closets and bathrooms with shower. A large living room and kitchen fully equipped with the necessities for an excellent stay. Casa Maria Flor has a large leisure area with a soccer & volleyball field, sauna, pool table and a large swimming pool. Next to the pool area there is a large relax area with a bar and barbecue grill and a pool table. Here you can count on the help of the local caretaker gaucho to prepare your barbecue Brazilian style and prepare drinks.",
+  "descriptionHtml": "<p>A Casa Maria Flor Cumbuco fica na avenida central, a uma quadra da praia e próxima à vila, com restaurantes, bares e lojas.</p>\n<p>A villa oferece quatro suítes com ar-condicionado e camas queen-size. Os quartos são espaçosos, com armários e banheiros com chuveiro. Há uma ampla sala e uma cozinha equipada para a estadia.</p>\n<p>A área de lazer reúne espaço para futebol e vôlei, sauna, mesa de sinuca e uma grande piscina. Ao lado da piscina há uma área de convivência com bar e churrasqueira. Consulte a possibilidade de apoio do caseiro para preparar o churrasco e as bebidas.</p>",
+  "descriptionText": "A Casa Maria Flor Cumbuco fica na avenida central, a uma quadra da praia e próxima à vila, com restaurantes, bares e lojas. A villa oferece quatro suítes com ar-condicionado e camas queen-size. Os quartos são espaçosos, com armários e banheiros com chuveiro. Há uma ampla sala e uma cozinha equipada para a estadia. A área de lazer reúne espaço para futebol e vôlei, sauna, mesa de sinuca e uma grande piscina. Ao lado da piscina há uma área de convivência com bar e churrasqueira. Consulte a possibilidade de apoio do caseiro para preparar o churrasco e as bebidas.",
   "details": {
     "Bathrooms": "5",
     "Bedrooms": "4",
@@ -19,21 +19,21 @@
     "Rooms": "4"
   },
   "features": [
-    "Kitchen",
+    "Cozinha",
     "TV",
-    "Pool",
-    "Free Parking on Premises",
-    "Wireless Internet",
-    "Pets Allowed",
-    "Family/Kid Friendly",
-    "Suitable for Events",
-    "Air Conditioner",
-    "Ventilator",
-    "Caretaker",
-    "Hammocks",
-    "Barbecue area",
+    "Piscina",
+    "Estacionamento",
+    "Wi-Fi",
+    "Aceita animais",
+    "Adequado para famílias",
+    "Adequado para eventos",
+    "Ar-condicionado",
+    "Ventilador",
+    "Caseiro",
+    "Redes",
+    "Churrasqueira",
     "Sauna",
-    "Cable TV"
+    "TV a cabo"
   ],
   "gallery": [
     {
@@ -125,10 +125,10 @@
   "postId": "2701",
   "reservedDates": [],
   "seo": {
-    "description": "Casa Maria Flor Cumbuco is a nice house with 4 bed rooms all with private bathrooms and airconditioner. Large relax area with swimmingpool.",
+    "description": "Villa em Cumbuco com quatro suítes, ar-condicionado, piscina, churrasqueira, sauna e espaço para futebol e vôlei. Consulte disponibilidade e valores.",
     "modified": "2022-12-13T17:16:56+00:00",
     "ogImage": "https://www.cumbuco.net/wp-content/uploads/2020/12/Casa-Cumbuco-para-alugar-8.jpg",
-    "title": "Casa Maria Flor Cumbuco - Vacation Rentals Cumbuco"
+    "title": "Casa Maria Flor Cumbuco | Aluguel em Cumbuco"
   },
   "slug": "casa-maria-flor-cumbuco",
   "taxonomy": [
@@ -143,7 +143,7 @@
   ],
   "title": "Casa Maria Flor Cumbuco",
   "youtubeId": null,
-  "legacyUrl": "https://www.cumbuco.net/properties/casa-maria-flor-cumbuco/",
+  "legacyUrl": "https://www.cumbuco.net.br/properties/casa-maria-flor-cumbuco/",
   "propertyType": "villa",
   "rentalType": "entire-home"
 }
