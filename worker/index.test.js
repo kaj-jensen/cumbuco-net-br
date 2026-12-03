@@ -167,14 +167,15 @@ test("uses the synchronized English calendar when the Brazilian Worker has no pr
   const followingDay = new Date(tomorrow);
   followingDay.setUTCDate(followingDay.getUTCDate() + 1);
   const reservedDates = [tomorrow, followingDay].map((date) => date.toISOString().slice(0, 10));
+  for (const [property, sourceProperty] of [["villa-branca", "villa-branca"], ["dunas-village-cumbuco", "dunas-village"]]) {
   globalThis.fetch = async (url) => {
-    assert.equal(String(url), "https://www.cumbuco.net/api/availability?property=villa-branca");
-    return Response.json({ property: "villa-branca", reservedDates });
+    assert.equal(String(url), `https://www.cumbuco.net/api/availability?property=${sourceProperty}`);
+    return Response.json({ property: sourceProperty, reservedDates });
   };
   globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
   try {
     const response = await worker.fetch(
-      new Request("https://www.cumbuco.net.br/api/availability?property=villa-branca"),
+      new Request(`https://www.cumbuco.net.br/api/availability?property=${property}`),
       env,
       context,
     );
@@ -182,10 +183,11 @@ test("uses the synchronized English calendar when the Brazilian Worker has no pr
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
     assert.equal(response.headers.get("cache-control"), "public, max-age=300, s-maxage=900");
-    assert.deepEqual(await response.json(), { property: "villa-branca", live: true, reservedDates });
+    assert.deepEqual(await response.json(), { property, live: true, reservedDates });
   } finally {
     globalThis.fetch = originalFetch;
     globalThis.caches = originalCaches;
+  }
   }
 });
 
