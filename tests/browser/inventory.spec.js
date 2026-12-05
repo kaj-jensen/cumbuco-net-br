@@ -9,10 +9,10 @@ test('public rental feed and contextual purchase links match published pages',as
   const feed=await response.json();
   expect(feed.source).toBe(origin);
   expect(feed.properties.length).toBeGreaterThan(0);
-  expect(feed.properties.map(p=>p.url.replace(origin,''))).toEqual(await page.locator('.card h3 a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))));
+  expect(feed.properties.map(p=>p.url.replace(origin,''))).toEqual(await page.locator('.card[data-rental-purpose=holiday] h3 a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))));
   expect(new Set(feed.properties.map(p=>p.id)).size).toBe(feed.properties.length);
   const label=pt?'Aluguel por temporada':'Holiday rental';
-  await expect(page.locator('.card .rental-label')).toHaveCount(feed.properties.length);
+  await expect(page.locator('.card[data-rental-purpose=holiday] .rental-label')).toHaveCount(feed.properties.length);
   for(const property of feed.properties){
     await page.goto(property.url.replace(origin,''));
     await expect(page.locator('.property-head .eyebrow')).toContainText(label);

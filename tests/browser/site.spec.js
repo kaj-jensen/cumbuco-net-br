@@ -30,7 +30,7 @@ test('villa categories include former houses and keep apartment navigation',asyn
  await page.goto('/listings/villa/');
  await expect(page.locator('h1')).toHaveText('Villas em Cumbuco.');
  await expect(page.getByRole('heading',{name:'Dunas Village Cumbuco',exact:true})).toBeVisible();
- await expect(page.locator('.card .type')).toHaveText(['Villa', 'Villa', 'Villa', 'Villa', 'Villa']);
+ await expect(page.locator('.card .type')).toHaveText(['Villa', 'Villa', 'Villa', 'Villa', 'Villa', 'Villa']);
  const redirected=await request.get('/listings/house/',{maxRedirects:0});
  expect(redirected.status()).toBe(301);
  expect(redirected.headers().location).toContain('/listings/villa/');
@@ -45,7 +45,7 @@ test('shared catalogue and language switch cover every published property',async
  const catalogue=JSON.parse(readFileSync('src/config/property-catalogue.json','utf8'));
  const otherLanguage='en';
  await page.goto('/');
- await expect(page.locator('.property-grid .card h3 a')).toHaveCount(12);
+ await expect(page.locator('.property-grid .card h3 a')).toHaveCount(catalogue.length);
  await expect(page.locator('.featured-label, .card--featured')).toHaveCount(0);
  await expect(page.locator('.language-switch')).toBeVisible();
  await expect(page.locator('.language-switch')).toHaveText('EN');
@@ -53,7 +53,7 @@ test('shared catalogue and language switch cover every published property',async
  const links=await page.locator('.property-grid .card h3 a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
  expect(links).toEqual(catalogue.map(item=>`/properties/${item.pt}/`));
  await page.goto('/contact-cumbuco-rentals/');
- await expect(page.locator('select[name=propertyChoice] option[value]:not([value=""])')).toHaveCount(12);
+ await expect(page.locator('select[name=propertyChoice] option[value]:not([value=""])')).toHaveCount(catalogue.length);
  for(const item of catalogue){
   const response=await page.goto(`/properties/${item.pt}/`);expect(response.status()).toBe(200);
   await expect(page.locator('h1')).toBeVisible();

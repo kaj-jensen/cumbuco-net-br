@@ -1,0 +1,8 @@
+---
+import agents from "../config/agents.json";
+interface Props { agentId?: "ja"; reference?: string; }
+const { agentId, reference } = Astro.props;
+const agent = agentId ? agents[agentId] : undefined;
+---
+{agent && <div class="partner-agent"><img src={agent.avatar} alt={agent.name} width="48" height="48" loading="lazy"/><div><strong>{agent.name}</strong><span>Agente parceiro{reference && ` · ${reference}`}</span></div></div>}
+<style>.partner-agent{display:flex;align-items:center;gap:.75rem;margin:1.25rem 0}.partner-agent img{width:48px;height:48px;border-radius:50%}.partner-agent strong,.partner-agent span{display:block}.partner-agent span{font-size:.85rem}</style>

@@ -1,4 +1,5 @@
 ---
+import { getPublishedProperties } from "../lib/published-properties";
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EnquiryForm from "../components/EnquiryForm.astro";
@@ -10,10 +11,10 @@ const p = entry.data;
 const phone = (p.contact as any)?.phones?.at(-1);
 const whatsappUrl = "https://wa.me/5585988139402";
 const emailAddress = "info@cumbuco.net.br";
-const properties = (await getCollection("properties"))
+const properties = (await getPublishedProperties())
   .filter((item) => brazilianPropertySlugs.has(item.data.slug))
   .sort(comparePropertyEntries)
-  .map((item) => ({ title: item.data.title, slug: item.data.slug, maxGuests: item.data.metrics.guests }));
+  .map((item) => ({ title: item.data.reference ? `${item.data.title} (${item.data.reference})` : item.data.title, slug: item.data.slug, maxGuests: item.data.metrics.guests, rentalPurpose: item.data.rentalPurpose }));
 const contactUrl = new URL("/contact-cumbuco-rentals/", Astro.site).toString();
 const structuredData = [{
   "@type": "BreadcrumbList",

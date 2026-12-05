@@ -1,11 +1,12 @@
 ---
+import { getPublishedProperties } from "../lib/published-properties";
 import PropertyPurchaseLinks from "../components/PropertyPurchaseLinks.astro";
 import { getCollection } from "astro:content";
 import PropertyCard from "../components/PropertyCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { brazilianPropertySlugs, comparePropertyEntries } from "../config/site";
 
-const allProperties = (await getCollection("properties"))
+const allProperties = (await getPublishedProperties()).filter(item => item.data.rentalPurpose === "holiday")
   .filter((item) => brazilianPropertySlugs.has(item.data.slug))
   .sort(comparePropertyEntries);
 const houses = allProperties.filter(({ data }) => data.propertyType === "house" || data.propertyType === "villa");

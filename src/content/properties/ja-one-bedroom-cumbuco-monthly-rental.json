@@ -1,0 +1,104 @@
+{
+  "slug": "ja-one-bedroom-cumbuco-monthly-rental",
+  "postId": "P001-006",
+  "status": "published",
+  "publishOn": "2026-12-05",
+  "title": "Apartamento de um quarto para aluguel mensal no Cumbuco",
+  "agentId": "ja",
+  "reference": "P001-006",
+  "rentalPurpose": "long-term",
+  "location": "Cumbuco",
+  "monthlyRentBrl": 4000,
+  "canonical": "https://www.cumbuco.net.br/properties/ja-one-bedroom-cumbuco-monthly-rental/",
+  "legacyUrl": "https://www.cumbuco.net.br/properties/ja-one-bedroom-cumbuco-monthly-rental/",
+  "seo": {
+    "title": "Apartamento 1 Quarto no Cumbuco | Aluguel Mensal",
+    "description": "Apartamento de um quarto no Cumbuco para aluguel mensal de longa duração, por R$ 4.000 por mês.",
+    "modified": "2026-12-05T11:00:00-03:00",
+    "ogImage": "https://www.cumbuco.net.br/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-01.jpg"
+  },
+  "descriptionHtml": "<p>Apartamento de um quarto no Cumbuco para aluguel mensal de longa duração, por R$ 4.000 por mês. Consulte nossa equipe sobre as características do imóvel e as condições da locação.</p>",
+  "descriptionText": "Apartamento de um quarto no Cumbuco para aluguel mensal de longa duração, por R$ 4.000 por mês. Consulte nossa equipe sobre as características do imóvel e as condições da locação.",
+  "propertyType": "apartment",
+  "rentalType": "apartment",
+  "taxonomy": [],
+  "metrics": {
+    "bedrooms": 1,
+    "baths": null,
+    "guests": null
+  },
+  "details": {
+    "City": "Cumbuco",
+    "Country": "Brazil"
+  },
+  "features": [],
+  "coordinates": null,
+  "youtubeId": null,
+  "gallery": [
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-01.jpg",
+      "alt": "Edifício e piscina do condomínio do apartamento no Cumbuco",
+      "width": 900,
+      "height": 879,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-01-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-01-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-02.jpg",
+      "alt": "Cozinha e área de refeições do apartamento",
+      "width": 900,
+      "height": 814,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-02-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-02-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-03.jpg",
+      "alt": "Sala do apartamento de um quarto no Cumbuco",
+      "width": 900,
+      "height": 869,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-03-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-03-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-04.jpg",
+      "alt": "Banheiro do apartamento",
+      "width": 900,
+      "height": 785,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-04-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-04-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-05.jpg",
+      "alt": "Quarto do apartamento no Cumbuco",
+      "width": 900,
+      "height": 797,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-05-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-05-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-06.jpg",
+      "alt": "Área de refeições do apartamento",
+      "width": 900,
+      "height": 835,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-06-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-06-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-07.jpg",
+      "alt": "Varanda e piscina do condomínio",
+      "width": 900,
+      "height": 887,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-07-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-07-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-08.jpg",
+      "alt": "Área externa do condomínio próximo à praia",
+      "width": 900,
+      "height": 856,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-08-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-08-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-09.jpg",
+      "alt": "Estacionamento e edifício do condomínio",
+      "width": 900,
+      "height": 788,
+      "srcset": "/images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-09-480.webp 480w, /images/properties/ja-one-bedroom-cumbuco-monthly-rental/photo-09-900.webp 900w"
+    }
+  ],
+  "videos": [],
+  "reservedDates": []
+}

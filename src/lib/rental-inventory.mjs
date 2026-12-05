@@ -7,6 +7,7 @@ export function rentalInventory(entries, catalogue, locale, origin, now = new Da
   }));
   const properties = catalogue.flatMap(identity => {
     const data = bySlug.get(identity[locale]);
+    if (data?.rentalPurpose === "long-term" || (data?.location && data.location !== "Cumbuco")) return [];
     if (!data || (data.status && data.status !== "published") || (data.publishOn && data.publishOn > today) || !data.gallery?.length) return [];
     const image = data.gallery[0];
     const card = image.src.replace(/\.[^.]+$/, "-card");

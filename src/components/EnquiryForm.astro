@@ -3,6 +3,7 @@ interface PropertyOption {
   title: string;
   slug: string;
   maxGuests: number | null;
+  rentalPurpose?: "holiday" | "long-term";
 }
 
 interface Props {
@@ -11,18 +12,19 @@ interface Props {
   maxGuests?: number | null;
   properties?: PropertyOption[];
   compact?: boolean;
+  longTerm?: boolean;
 }
 
-const { property, slug, maxGuests = null, properties = [], compact = false } = Astro.props;
+const { property, slug, maxGuests = null, properties = [], compact = false, longTerm = false } = Astro.props;
 const fixedProperty = Boolean(property && slug);
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAEOMtUj0QBL-0DcM";
 ---
 
-<form class:list={["enquiry-form", { compact }]} data-enquiry-form data-property={property} data-property-slug={slug} action="/api/enquiry" method="post">
+<form class:list={["enquiry-form", { compact }]} data-enquiry-form data-long-term={String(longTerm)} data-property={property} data-property-slug={slug} action="/api/enquiry" method="post">
   <div class="form-heading">
     <p class="eyebrow">{fixedProperty ? `Consulte ${property}` : "Consulta de aluguel"}</p>
-    <h2>Conte como será sua estadia.</h2>
-    <p>Preencha as datas, o número de hóspedes e seus dados de contato. Você pode enviar a consulta com segurança por e-mail ou abrir uma mensagem pronta no WhatsApp.</p>
+    <h2>{longTerm ? "Consulte a locação mensal." : "Conte como será sua estadia."}</h2>
+    <p>{longTerm ? "Informe a data desejada de início, o prazo previsto e o número de moradores. Nossa equipe confirma a disponibilidade e as condições atuais da locação mensal." : "Preencha as datas, o número de hóspedes e seus dados de contato. Você pode enviar a consulta com segurança por e-mail ou abrir uma mensagem pronta no WhatsApp."}</p>
   </div>
 
   <div class="form-body">
@@ -37,20 +39,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAA
           <span>Imóvel</span>
           <select name="propertyChoice" required>
             <option value="">Escolha um imóvel</option>
-            {properties.map((item) => <option value={item.slug} data-title={item.title} data-max-guests={item.maxGuests ?? ""}>{item.title}</option>)}
+            {properties.map((item) => <option value={item.slug} data-title={item.title} data-max-guests={item.maxGuests ?? ""} data-rental-purpose={item.rentalPurpose}>{item.title}</option>)}
           </select>
         </label>
       )}
       <label>
-        <span>Chegada</span>
+        <span>{longTerm ? "Data desejada de início" : "Chegada"}</span>
         <input type="date" name="arrival" required />
       </label>
       <label>
-        <span>Saída</span>
+        <span>{longTerm ? "Previsão de término" : "Saída"}</span>
         <input type="date" name="departure" required />
       </label>
       <label>
-        <span>Hóspedes</span>
+        <span>{longTerm ? "Moradores" : "Hóspedes"}</span>
         <input type="number" name="guests" min="1" max={maxGuests ?? 30} required />
       </label>
       <label>
@@ -133,6 +135,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAA
       const option = propertyChoice.selectedOptions[0];
       return { title: option?.dataset.title || '', slug: option?.value || '' };
     };
+    const isMonthly = () => propertyChoice ? propertyChoice.selectedOptions[0]?.dataset.rentalPurpose === 'long-term' : form.dataset.longTerm === 'true';
     const showStatus = (message: string, state: 'success' | 'error' | 'neutral' = 'neutral') => {
       if (!status) return;
       status.textContent = message;
@@ -188,9 +191,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAA
       const lines = [
         `Olá, gostaria de consultar o imóvel ${selected.title}.`,
         '',
-        `Chegada: ${data.get('arrival')}`,
-        `Saída: ${data.get('departure')}`,
-        `Hóspedes: ${data.get('guests')}`,
+        `${isMonthly() ? 'Data desejada de início' : 'Chegada'}: ${data.get('arrival')}`,
+        `${isMonthly() ? 'Previsão de término' : 'Saída'}: ${data.get('departure')}`,
+        `${isMonthly() ? 'Moradores' : 'Hóspedes'}: ${data.get('guests')}`,
         `Nome: ${data.get('name')}`,
       ];
       const message = String(data.get('message') || '').trim();
