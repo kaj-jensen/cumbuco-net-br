@@ -1,4 +1,5 @@
 ---
+import { getPublishedProperties } from "../../lib/published-properties";
 import { getCollection } from "astro:content";
 import PropertyArchive from "../../components/PropertyArchive.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -6,11 +7,11 @@ import { brazilianPropertySlugs, comparePropertyEntries } from "../../config/sit
 const labels = { apartment: "Apartamentos", "entire-home": "Villas" } as const;
 export async function getStaticPaths() {
   const labels = { apartment: "Apartamentos", "entire-home": "Villas" } as const;
-  const properties = (await getCollection("properties")).filter((item) => brazilianPropertySlugs.has(item.data.slug)).sort(comparePropertyEntries);
+  const properties = (await getPublishedProperties()).filter((item) => brazilianPropertySlugs.has(item.data.slug)).sort(comparePropertyEntries);
   return Object.entries(labels).map(([type, title]) => ({ params: { type }, props: { title, properties: properties.filter((item) => item.data.rentalType === type) } }));
 }
 const { title, properties } = Astro.props;
 ---
-<BaseLayout title={`Aluguel de ${title.toLowerCase()} em Cumbuco`} description={`Veja ${title.toLowerCase()} para aluguel por temporada em Cumbuco, com disponibilidade confirmada pessoalmente pelo WhatsApp.`}>
-  <PropertyArchive properties={properties} eyebrow="Imóveis por temporada" title={`${title} em Cumbuco.`} description="Compare imóveis com informações claras e consulte datas e valores diretamente conosco." />
+<BaseLayout title={`Aluguel de ${title.toLowerCase()} em Cumbuco`} description={`Veja ${title.toLowerCase()} para aluguel por temporada ou mensal em Cumbuco e Icaraí, com disponibilidade confirmada pessoalmente pelo WhatsApp.`}>
+  <PropertyArchive properties={properties} eyebrow="Opções de aluguel" title={`${title} em Cumbuco.`} description="Compare imóveis com informações claras e consulte datas e valores diretamente conosco." />
 </BaseLayout>

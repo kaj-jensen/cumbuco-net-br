@@ -70,5 +70,23 @@
     "en": "villa-branca",
     "pt": "villa-branca",
     "identifier": "1892"
+  },
+  {
+    "id": "ja-praia-sol-icarai-monthly-rental",
+    "en": "ja-praia-sol-icarai-monthly-rental",
+    "pt": "ja-praia-sol-icarai-monthly-rental",
+    "identifier": "P001-005"
+  },
+  {
+    "id": "ja-cumbuco-house-pool-582m2",
+    "en": "ja-cumbuco-house-pool-582m2",
+    "pt": "ja-cumbuco-house-pool-582m2",
+    "identifier": "P001-004"
+  },
+  {
+    "id": "ja-one-bedroom-cumbuco-monthly-rental",
+    "en": "ja-one-bedroom-cumbuco-monthly-rental",
+    "pt": "ja-one-bedroom-cumbuco-monthly-rental",
+    "identifier": "P001-006"
   }
 ]

@@ -1,3 +1,4 @@
+import { getPublishedProperties } from "../lib/published-properties";
 import { getCollection } from "astro:content";
 import { brazilianPropertySlugs } from "../config/site";
 
@@ -14,7 +15,7 @@ const escapeXml = (value: string) =>
 
 export async function GET({ site }: { site: URL }) {
   const [properties, pages] = await Promise.all([
-    getCollection("properties", ({ data }) => brazilianPropertySlugs.has(data.slug)),
+    getPublishedProperties(),
     getCollection("pages"),
   ]);
   const fixedRoutes = [

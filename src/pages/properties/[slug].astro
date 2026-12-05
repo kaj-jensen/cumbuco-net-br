@@ -1,5 +1,7 @@
 ---
+import { getPublishedProperties } from "../../lib/published-properties";
 import { getCollection } from "astro:content";
+import PartnerAgent from "../../components/PartnerAgent.astro";
 import catalogue from "../../config/property-catalogue.json";
 import PropertyVideos from "../../components/PropertyVideos.astro";
 import DreamVillageOccupancy from "../../components/DreamVillageOccupancy.astro";
@@ -9,11 +11,14 @@ import VillaBrancaReviews from "../../components/VillaBrancaReviews.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { brazilianPropertySlugs } from "../../config/site";
 export async function getStaticPaths() {
-  const properties = (await getCollection("properties")).filter((item) => brazilianPropertySlugs.has(item.data.slug));
+  const properties = (await getPublishedProperties()).filter((item) => brazilianPropertySlugs.has(item.data.slug));
   return properties.map((property) => ({ params: { slug: property.data.slug }, props: { property } }));
 }
 const { property } = Astro.props;
 const p = property.data;
+const longTerm = p.rentalPurpose === "long-term";
+const locationLabel = `${p.location}, Ceará`;
+const enquiryTitle = p.reference ? `${p.title} (${p.reference})` : p.title;
 const heroImages = p.gallery.slice(0, 5);
 const heroImageBase = p.gallery[0].src.replace(/\.(?:jpe?g|png|webp|avif)$/i, "-card");
 const optimizedHero = {
@@ -24,7 +29,7 @@ const optimizedHero = {
 const typeLabels = { apartment: "Apartamento", house: "Villa", villa: "Villa" };
 const typeLabel = typeLabels[p.propertyType];
 const whatsappDisplay = "(85) 98813 9402";
-const whatsappMessage = `Olá! Tenho interesse em ${p.title}. Gostaria de consultar disponibilidade e valores.`;
+const whatsappMessage = `Olá! Tenho interesse em ${enquiryTitle}. Gostaria de consultar disponibilidade e valores.`;
 const whatsappUrl = `https://wa.me/5585988139402?text=${encodeURIComponent(whatsappMessage)}`;
 const propertyUrl = new URL(`/properties/${p.slug}/`, Astro.site).toString();
 const propertyStructuredData = [
@@ -38,7 +43,7 @@ const propertyStructuredData = [
     inLanguage: "pt-BR",
     isPartOf: { "@id": `${propertyUrl}#webpage` },
   })),
-  {
+  ...(longTerm ? [{ "@type": "RealEstateListing", "@id": `${propertyUrl}#listing`, url: propertyUrl, name: p.title, description: p.seo.description, identifier: p.reference, mainEntity: { "@type": p.propertyType === "apartment" ? "Apartment" : "House", name: p.title, image: p.gallery.map(image => new URL(image.src, Astro.site).href), address: { "@type": "PostalAddress", addressLocality: p.location, addressRegion: "Ceará", addressCountry: "BR" }, numberOfBedrooms: p.metrics.bedrooms ?? undefined, numberOfBathroomsTotal: p.metrics.baths ?? undefined }, offers: { "@type": "Offer", businessFunction: "http://purl.org/goodrelations/v1#LeaseOut", priceSpecification: { "@type": "UnitPriceSpecification", price: p.monthlyRentBrl, priceCurrency: "BRL", unitText: "MONTH" } } }] : [{
     "@type": p.coordinates && p.metrics.guests != null && p.gallery.length >= 8 ? "VacationRental" : "LodgingBusiness",
     "@id": `${propertyUrl}#vacation-rental`,
     url: propertyUrl,
@@ -81,7 +86,7 @@ const propertyStructuredData = [
         value: true,
       })),
     },
-  },
+  }]),
   {
     "@type": "BreadcrumbList",
     "@id": `${propertyUrl}#breadcrumb`,
@@ -103,17 +108,19 @@ const propertyStructuredData = [
 ];
 ---
 
-<BaseLayout title={p.seo.title || p.title} description={p.seo.description} canonical={`/properties/${p.slug}/`} image={p.gallery[0].src} imageAlt={`${p.title} para aluguel por temporada em Cumbuco`} structuredData={propertyStructuredData} analyticsProperty={p.slug} preloadImage={p.gallery[0].srcset ? undefined : optimizedHero.avif}>
+<BaseLayout title={p.seo.title || p.title} description={p.seo.description} canonical={`/properties/${p.slug}/`} image={p.gallery[0].src} imageAlt={longTerm ? p.gallery[0].alt ?? `${p.title}, ${locationLabel}` : `${p.title} para aluguel por temporada em Cumbuco`} structuredData={propertyStructuredData} analyticsProperty={p.slug} preloadImage={p.gallery[0].srcset ? undefined : optimizedHero.avif}>
   <section class="property-head">
     <div class="shell">
-      <p class="eyebrow">Aluguel por temporada · {typeLabel} · Cumbuco, Ceará</p>
+      <p class="eyebrow">{longTerm ? "Aluguel mensal de longa duração" : "Aluguel por temporada"} · {typeLabel} · {locationLabel}</p>
       <div class="title-row"><h1>{p.title}</h1><a class="button" href="#enquire" data-track="availability_jump" data-track-property={p.slug} data-track-source="hero_consult">Consultar este imóvel</a></div>
-      <ul class="quick-facts">{p.metrics.guests != null && <li>{p.occupancyLabel ?? `${p.metrics.guests} hóspedes`}</li>}<li>{p.metrics.bedrooms} quartos</li>{p.metrics.baths != null && <li>{p.metrics.baths} banheiros</li>}<li>{p.gallery.length} fotos</li></ul>
+      <PartnerAgent agentId={p.agentId} reference={p.reference} />
+      {longTerm && <p class="monthly-terms"><strong>{new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(p.monthlyRentBrl!)} por mês</strong> · Consulte o prazo contratual, a disponibilidade e as condições da locação.</p>}
+      <ul class="quick-facts">{p.metrics.guests != null && <li>{p.occupancyLabel ?? `${p.metrics.guests} hóspedes`}</li>}<li>{p.metrics.bedrooms} {p.metrics.bedrooms === 1 ? "quarto" : "quartos"}</li>{p.metrics.baths != null && <li>{p.metrics.baths} banheiros</li>}<li>{p.gallery.length} fotos</li></ul>
       {p.slug.startsWith("dream-village-") && <DreamVillageOccupancy />}
     </div>
   </section>
 
-  <section class="shell gallery" aria-label={`Galeria de fotos de ${p.title}`}>
+  <section class:list={["shell", "gallery", { "gallery--compact": p.gallery.length < 5 }]} aria-label={`Galeria de fotos de ${p.title}`}>
     <picture>
       {p.gallery[0].srcset && <source type="image/webp" srcset={p.gallery[0].srcset} sizes="(max-width: 620px) 88vw, (max-width: 850px) 60vw, 50vw" />}
       <source type="image/avif" srcset={optimizedHero.avif} />
@@ -126,9 +133,9 @@ const propertyStructuredData = [
   <div class="shell availability-prompt" aria-label={`Consultar disponibilidade de ${p.title}`}>
     <div>
       <strong>Quer saber se {p.title} está disponível?</strong>
-      <span>Veja as datas livres e escolha sua chegada e saída.</span>
+      <span>{longTerm ? "Consulte o prazo contratual, a data de início e as condições da locação mensal." : "Veja as datas livres e escolha sua chegada e saída."}</span>
     </div>
-    <a class="button availability-button" href="#availability" data-track="availability_jump" data-track-property={p.slug} data-track-source="gallery_availability">Ver disponibilidade <span aria-hidden="true">↓</span></a>
+    <a class="button availability-button" href={longTerm ? "#enquire" : "#availability"} data-track="availability_jump" data-track-property={p.slug} data-track-source="gallery_availability">{longTerm ? "Consultar aluguel mensal" : "Ver disponibilidade"} <span aria-hidden="true">↓</span></a>
   </div>
 
   <div class="shell whatsapp-wrap">
@@ -177,17 +184,20 @@ const propertyStructuredData = [
 
   {p.videos.length > 0 && <PropertyVideos videos={p.videos} />}
 
+  {!longTerm && (
   <section id="availability" class="section section--sand availability-section">
     <div class="shell">
       <AvailabilityCalendar property={p.title} slug={p.slug} reservedDates={p.reservedDates} />
     </div>
   </section>
+  )}
 
   <section class="section">
     <div class="shell detail-grid">
       <article>
         <p class="eyebrow">O imóvel</p>
         <div class="prose" set:html={p.descriptionHtml}></div>
+        {p.reference === "P001-004" && <p><a href="https://fortalezaimoveis.com.br/imoveis/casa-cumbuco-piscina-582m2/">Esta casa também está à venda pela Fortaleza Imóveis.</a></p>}
       </article>
       <aside>
         <div class="fact-box">
@@ -196,16 +206,16 @@ const propertyStructuredData = [
             <div><dt>Tipo</dt><dd>{typeLabel}</dd></div>
             <div><dt>Quartos</dt><dd>{p.metrics.bedrooms}</dd></div>
             {p.metrics.baths != null && <div><dt>Banheiros</dt><dd>{p.metrics.baths}</dd></div>}
-            <div><dt>Hóspedes</dt><dd>{p.occupancyLabel ?? p.metrics.guests ?? "Consulte-nos"}</dd></div>
+            <div><dt>{longTerm ? "Moradores" : "Hóspedes"}</dt><dd>{p.occupancyLabel ?? p.metrics.guests ?? "Consulte-nos"}</dd></div>
             {p.details.Beds && <div><dt>Camas</dt><dd>{p.details.Beds}</dd></div>}
             {p.details["Property Size"] && <div><dt>Área</dt><dd>{p.details["Property Size"]}</dd></div>}
           </dl>
         </div>
         {["casa-jardim-das-palmeiras", "jardim-reale-cumbuco"].includes(p.slug) && p.coordinates && <p><a href={`https://www.google.com/maps?q=${p.coordinates.latitude},${p.coordinates.longitude}`} target="_blank" rel="noopener noreferrer">Ver localização no Google Maps</a></p>}
-        <div class="amenities">
+        {p.features.length > 0 && <div class="amenities">
           <h2>Comodidades</h2>
           <ul>{p.features.map((feature) => <li>{feature}</li>)}</ul>
-        </div>
+        </div>}
       </aside>
     </div>
   </section>
@@ -243,11 +253,11 @@ const propertyStructuredData = [
 
   <section id="enquire" class="section section--ocean enquiry">
     <div class="shell">
-      <EnquiryForm property={p.title} slug={p.slug} maxGuests={p.metrics.guests} />
+      <EnquiryForm property={enquiryTitle} slug={p.slug} maxGuests={p.metrics.guests} longTerm={longTerm} />
     </div>
   </section>
   <nav class="mobile-property-actions" aria-label={`Ações rápidas para ${p.title}`}>
-    <a href="#availability" data-track="availability_jump" data-track-property={p.slug} data-track-source="sticky_dates">Ver datas</a>
+    <a href={longTerm ? "#enquire" : "#availability"} data-track="availability_jump" data-track-property={p.slug} data-track-source="sticky_dates">{longTerm ? "Consultar locação" : "Ver datas"}</a>
     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-track="property_whatsapp_open" data-track-property={p.slug} data-track-source="sticky_whatsapp">WhatsApp</a>
   </nav>
 </BaseLayout>
@@ -258,6 +268,7 @@ const propertyStructuredData = [
   h1 { max-width: 18ch; font-size: clamp(2.75rem, 5vw, 4.75rem); text-wrap: balance; }
   .quick-facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.5rem 0 0; padding: 0; color: var(--ink-soft); list-style: none; }
   .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 14rem); gap: 0.65rem; overflow: hidden; border-radius: var(--radius); }
+  .gallery--compact { grid-template-columns: 2fr 1fr; }
   .gallery picture, .gallery img { width: 100%; height: 100%; }
   .gallery picture { display: block; grid-row: 1 / 3; }
   .gallery img { object-fit: cover; }

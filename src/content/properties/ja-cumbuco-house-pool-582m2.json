@@ -1,0 +1,110 @@
+{
+  "slug": "ja-cumbuco-house-pool-582m2",
+  "postId": "P001-004",
+  "status": "published",
+  "publishOn": "2026-12-05",
+  "title": "Casa com piscina no Cumbuco",
+  "agentId": "ja",
+  "reference": "P001-004",
+  "rentalPurpose": "long-term",
+  "location": "Cumbuco",
+  "monthlyRentBrl": 14000,
+  "canonical": "https://www.cumbuco.net.br/properties/ja-cumbuco-house-pool-582m2/",
+  "legacyUrl": "https://www.cumbuco.net.br/properties/ja-cumbuco-house-pool-582m2/",
+  "seo": {
+    "title": "Casa com Piscina no Cumbuco | Aluguel Mensal",
+    "description": "Casa com cinco quartos, piscina, deck e churrasqueira no Cumbuco para aluguel mensal de longa duração por R$ 14.000. Consulte as condições.",
+    "modified": "2026-12-05T11:00:00-03:00",
+    "ogImage": "https://www.cumbuco.net.br/images/properties/ja-cumbuco-house-pool-582m2/photo-01.jpg"
+  },
+  "descriptionHtml": "<p>Esta casa no Cumbuco está disponível para aluguel mensal de longa duração por R$ 14.000. São cinco quartos, sendo quatro suítes, além de dependência de caseiro. A área externa reúne piscina, deck e churrasqueira. O terreno tem 820 m² e a área construída informada é de 582 m². Localizada na Avenida Central, a casa pode ser visitada com nossa equipe. Consulte o prazo contratual, os itens incluídos e as condições atuais antes de negociar.</p>",
+  "descriptionText": "Esta casa no Cumbuco está disponível para aluguel mensal de longa duração por R$ 14.000. São cinco quartos, sendo quatro suítes, além de dependência de caseiro. A área externa reúne piscina, deck e churrasqueira. O terreno tem 820 m² e a área construída informada é de 582 m². Localizada na Avenida Central, a casa pode ser visitada com nossa equipe. Consulte o prazo contratual, os itens incluídos e as condições atuais antes de negociar.",
+  "propertyType": "villa",
+  "rentalType": "entire-home",
+  "taxonomy": [],
+  "metrics": {
+    "bedrooms": 5,
+    "baths": null,
+    "guests": null
+  },
+  "details": {
+    "City": "Cumbuco",
+    "Country": "Brazil",
+    "Terreno": "820 m²",
+    "Área construída": "582 m²"
+  },
+  "features": [
+    "Piscina",
+    "Deck",
+    "Churrasqueira"
+  ],
+  "coordinates": null,
+  "youtubeId": null,
+  "gallery": [
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-01.jpg",
+      "alt": "Casa no Cumbuco com piscina e área externa",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-01-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-01-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-02.jpg",
+      "alt": "Cozinha da casa no Cumbuco",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-02-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-02-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-03.jpg",
+      "alt": "Sala de jantar da casa",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-03-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-03-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-04.jpg",
+      "alt": "Sala de estar da casa",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-04-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-04-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-05.jpg",
+      "alt": "Jardim e acesso da casa no Cumbuco",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-05-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-05-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-06.jpg",
+      "alt": "Piscina da casa no Cumbuco",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-06-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-06-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-07.jpg",
+      "alt": "Casa e jardim no Cumbuco",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-07-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-07-900.webp 900w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-08.jpg",
+      "alt": "Rua junto à casa no Cumbuco",
+      "width": 1600,
+      "height": 900,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-08-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-08-1440.webp 1440w"
+    },
+    {
+      "src": "/images/properties/ja-cumbuco-house-pool-582m2/photo-09.jpg",
+      "alt": "Varanda coberta da casa",
+      "width": 900,
+      "height": 1600,
+      "srcset": "/images/properties/ja-cumbuco-house-pool-582m2/photo-09-480.webp 480w, /images/properties/ja-cumbuco-house-pool-582m2/photo-09-900.webp 900w"
+    }
+  ],
+  "videos": [],
+  "reservedDates": []
+}

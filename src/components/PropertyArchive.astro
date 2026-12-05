@@ -9,7 +9,7 @@ const { properties, title, eyebrow = "Aluguéis em Cumbuco", description, showDe
 </section>
 <section class="section">
   <div class="shell archive-head">
-    <p>{properties.length} {properties.length === 1 ? "imóvel" : "imóveis"} · Todos localizados em Cumbuco, Ceará</p>
+    <p>{properties.length} {properties.length === 1 ? "imóvel" : "imóveis"} · Cumbuco e regiões próximas do litoral</p>
     {showDestinationLink && <a href="/city/cumbuco/">Conheça Cumbuco: praias, temporada de vento e dicas locais →</a>}
   </div>
   <div class="shell property-grid">{properties.map((property) => <PropertyCard property={property} />)}</div>

@@ -3,6 +3,8 @@ interface Props { property: any; priority?: boolean; }
 const { property, priority = false } = Astro.props;
 const data = property.data ?? property;
 const typeLabels = { apartment: "Apartamento", house: "Villa", villa: "Villa" };
+const longTerm = data.rentalPurpose === "long-term";
+const locationLabel = `${data.location ?? "Cumbuco"}, Ceará`;
 const typeLabel = typeLabels[data.propertyType as keyof typeof typeLabels];
 const cardImage = data.gallery[0].src.replace(/\.[^.]+$/, "-card.jpg");
 const cardImageSmall = data.gallery[0].src.replace(/\.[^.]+$/, "-card-480.jpg");
@@ -12,7 +14,7 @@ const cardImageWebp = cardImage.replace(/\.jpg$/, ".webp");
 const cardImageSmallWebp = cardImageSmall.replace(/\.jpg$/, ".webp");
 ---
 
-<article class="card">
+<article class="card" data-rental-purpose={data.rentalPurpose}>
   <a class="image-link" href={`/properties/${data.slug}/`} data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_image">
     <picture>
       <source type="image/avif" srcset={`${cardImageSmallAvif} 480w, ${cardImageAvif} 720w`} sizes="(max-width: 620px) calc(100vw - 2.5rem), (max-width: 850px) calc(50vw - 2.5rem), 384px" />
@@ -32,9 +34,9 @@ const cardImageSmallWebp = cardImageSmall.replace(/\.jpg$/, ".webp");
   </a>
   <div class="card-body">
     <div>
-      <p class="rental-label">Aluguel por temporada</p>
+      <p class="rental-label">{longTerm ? "Aluguel mensal de longa duração" : "Aluguel por temporada"}</p>
       <h3><a href={`/properties/${data.slug}/`} data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_title">{data.title}</a></h3>
-      <p>Cumbuco, Ceará</p>
+      <p>{locationLabel}</p>{longTerm && data.monthlyRentBrl && <p class="monthly-card-price">{new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(data.monthlyRentBrl)} / mês</p>}
     </div>
     <ul aria-label="Detalhes do imóvel">
       {data.metrics.guests != null && <li>{data.occupancyLabel ?? `${data.metrics.guests} hóspedes`}</li>}

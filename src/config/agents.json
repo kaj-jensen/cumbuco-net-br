@@ -1,0 +1,10 @@
+{
+  "ja": {
+    "name": "JA",
+    "avatar": "/images/agents/ja.svg",
+    "role": {
+      "pt": "Agente parceiro",
+      "en": "Partner agent"
+    }
+  }
+}

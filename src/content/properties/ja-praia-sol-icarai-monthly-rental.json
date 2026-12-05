@@ -1,0 +1,70 @@
+{
+  "slug": "ja-praia-sol-icarai-monthly-rental",
+  "postId": "P001-005",
+  "status": "published",
+  "publishOn": "2026-12-05",
+  "title": "Apartamento para aluguel mensal no Praia Sol, Icaraí",
+  "agentId": "ja",
+  "reference": "P001-005",
+  "rentalPurpose": "long-term",
+  "location": "Icaraí",
+  "monthlyRentBrl": 4500,
+  "canonical": "https://www.cumbuco.net.br/properties/ja-praia-sol-icarai-monthly-rental/",
+  "legacyUrl": "https://www.cumbuco.net.br/properties/ja-praia-sol-icarai-monthly-rental/",
+  "seo": {
+    "title": "Praia Sol em Icaraí | Apartamento para Aluguel Mensal",
+    "description": "Apartamento mobiliado de 83 m² no Praia Sol, Icaraí, para aluguel mensal por R$ 4.500, com condomínio incluído. Consulte nossa equipe.",
+    "modified": "2026-12-05T11:00:00-03:00",
+    "ogImage": "https://www.cumbuco.net.br/images/properties/ja-praia-sol-icarai-monthly-rental/balcony-dining.jpg"
+  },
+  "descriptionHtml": "<p>Apartamento mobiliado para aluguel mensal de longa duração no condomínio Praia Sol, em Icaraí. Possui 83 m², três suítes, sendo uma reversível, varanda e uma vaga coberta. Fica no terceiro andar, no lado sombra, com vista para o mar. O condomínio oferece piscinas adulto e infantil, deck com churrasqueiras e campo society. Aluguel de R$ 4.500 por mês, com condomínio incluído. Consulte nossa equipe sobre a locação.</p>",
+  "descriptionText": "Apartamento mobiliado para aluguel mensal de longa duração no condomínio Praia Sol, em Icaraí. Possui 83 m², três suítes, sendo uma reversível, varanda e uma vaga coberta. Fica no terceiro andar, no lado sombra, com vista para o mar. O condomínio oferece piscinas adulto e infantil, deck com churrasqueiras e campo society. Aluguel de R$ 4.500 por mês, com condomínio incluído. Consulte nossa equipe sobre a locação.",
+  "propertyType": "apartment",
+  "rentalType": "apartment",
+  "taxonomy": [],
+  "metrics": {
+    "bedrooms": 3,
+    "baths": null,
+    "guests": null
+  },
+  "details": {
+    "City": "Icaraí",
+    "Country": "Brazil",
+    "Área privativa": "83 m²",
+    "Condomínio": "Incluído no aluguel"
+  },
+  "features": [
+    "Mobiliado",
+    "Vista para o mar",
+    "Varanda",
+    "Piscinas",
+    "Uma vaga coberta"
+  ],
+  "coordinates": null,
+  "youtubeId": null,
+  "gallery": [
+    {
+      "src": "/images/properties/ja-praia-sol-icarai-monthly-rental/balcony-dining.jpg",
+      "alt": "Varanda mobiliada do apartamento no Praia Sol, Icaraí",
+      "width": 906,
+      "height": 1612,
+      "srcset": "/images/properties/ja-praia-sol-icarai-monthly-rental/balcony-dining-480.webp 480w, /images/properties/ja-praia-sol-icarai-monthly-rental/balcony-dining-906.webp 906w"
+    },
+    {
+      "src": "/images/properties/ja-praia-sol-icarai-monthly-rental/balcony.jpg",
+      "alt": "Área de estar da varanda no Praia Sol, Icaraí",
+      "width": 906,
+      "height": 1612,
+      "srcset": "/images/properties/ja-praia-sol-icarai-monthly-rental/balcony-480.webp 480w, /images/properties/ja-praia-sol-icarai-monthly-rental/balcony-906.webp 906w"
+    },
+    {
+      "src": "/images/properties/ja-praia-sol-icarai-monthly-rental/sea-view.jpg",
+      "alt": "Vista da varanda para o condomínio e o mar em Icaraí",
+      "width": 906,
+      "height": 1612,
+      "srcset": "/images/properties/ja-praia-sol-icarai-monthly-rental/sea-view-480.webp 480w, /images/properties/ja-praia-sol-icarai-monthly-rental/sea-view-906.webp 906w"
+    }
+  ],
+  "videos": [],
+  "reservedDates": []
+}

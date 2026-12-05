@@ -1,4 +1,5 @@
 ---
+import { getPublishedProperties } from "../../../lib/published-properties";
 import PropertyPurchaseLinks from "../../../components/PropertyPurchaseLinks.astro";
 import { getCollection } from "astro:content";
 import BusinessHighlights from "../../../components/BusinessHighlights.astro";
@@ -10,7 +11,7 @@ const title = "Onde Ficar em Cumbuco: Villas e Aluguéis à Beira-Mar";
 const description = "Compare o centro de Cumbuco, condomínios à beira-mar, villas. Escolha a localização e o imóvel ideais para suas férias na praia.";
 const image = "/images/content/cumbuco/local-accommodation-1440.jpg";
 
-const properties = await getCollection("properties");
+const properties = await getPublishedProperties();
 const exampleSlugs = ["villa-branca", "dream-village-301-v"];
 const examples = exampleSlugs
   .map((slug) => properties.find((property) => property.data.slug === slug))
