@@ -115,7 +115,7 @@ const propertyStructuredData = [
       <div class="title-row"><h1>{p.title}</h1><a class="button" href="#enquire" data-track="availability_jump" data-track-property={p.slug} data-track-source="hero_consult">Consultar este imóvel</a></div>
       <PartnerAgent agentId={p.agentId} reference={p.reference} />
       {longTerm && <p class="monthly-terms"><strong>{new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(p.monthlyRentBrl!)} por mês</strong> · Consulte o prazo contratual, a disponibilidade e as condições da locação.</p>}
-      <ul class="quick-facts">{p.metrics.guests != null && <li>{p.occupancyLabel ?? `${p.metrics.guests} hóspedes`}</li>}<li>{p.metrics.bedrooms} quartos</li>{p.metrics.baths != null && <li>{p.metrics.baths} banheiros</li>}<li>{p.gallery.length} fotos</li></ul>
+      <ul class="quick-facts">{p.metrics.guests != null && <li>{p.occupancyLabel ?? `${p.metrics.guests} hóspedes`}</li>}<li>{p.metrics.bedrooms} {p.metrics.bedrooms === 1 ? "quarto" : "quartos"}</li>{p.metrics.baths != null && <li>{p.metrics.baths} banheiros</li>}<li>{p.gallery.length} fotos</li></ul>
       {p.slug.startsWith("dream-village-") && <DreamVillageOccupancy />}
     </div>
   </section>
@@ -133,9 +133,9 @@ const propertyStructuredData = [
   <div class="shell availability-prompt" aria-label={`Consultar disponibilidade de ${p.title}`}>
     <div>
       <strong>Quer saber se {p.title} está disponível?</strong>
-      <span>Veja as datas livres e escolha sua chegada e saída.</span>
+      <span>{longTerm ? "Consulte o prazo contratual, a data de início e as condições da locação mensal." : "Veja as datas livres e escolha sua chegada e saída."}</span>
     </div>
-    <a class="button availability-button" href="#availability" data-track="availability_jump" data-track-property={p.slug} data-track-source="gallery_availability">Ver disponibilidade <span aria-hidden="true">↓</span></a>
+    <a class="button availability-button" href={longTerm ? "#enquire" : "#availability"} data-track="availability_jump" data-track-property={p.slug} data-track-source="gallery_availability">{longTerm ? "Consultar aluguel mensal" : "Ver disponibilidade"} <span aria-hidden="true">↓</span></a>
   </div>
 
   <div class="shell whatsapp-wrap">
@@ -212,10 +212,10 @@ const propertyStructuredData = [
           </dl>
         </div>
         {["casa-jardim-das-palmeiras", "jardim-reale-cumbuco"].includes(p.slug) && p.coordinates && <p><a href={`https://www.google.com/maps?q=${p.coordinates.latitude},${p.coordinates.longitude}`} target="_blank" rel="noopener noreferrer">Ver localização no Google Maps</a></p>}
-        <div class="amenities">
+        {p.features.length > 0 && <div class="amenities">
           <h2>Comodidades</h2>
           <ul>{p.features.map((feature) => <li>{feature}</li>)}</ul>
-        </div>
+        </div>}
       </aside>
     </div>
   </section>

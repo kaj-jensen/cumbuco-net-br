@@ -19,6 +19,7 @@ test('JA rentals show monthly terms, own enquiry routing, canonical and translat
   await expect(page.locator('.language-switch')).toHaveAttribute('href',`${pt?'https://www.cumbuco.net':'https://www.cumbuco.net.br'}/properties/${item.id}/`);
   expect(sitemap).toContain(`/properties/${item.id}/`);
   await expect(page.locator('[data-availability-calendar]')).toHaveCount(0);
+  await expect(page.locator('a[href="#availability"]')).toHaveCount(0);
   await expect(page.locator('input[name=property]')).toHaveValue(new RegExp(item.identifier));
   await expect(page.locator('input[name=arrival]').locator('..')).toContainText(pt?'início':'move-in');
   const images=page.locator('.gallery img');for(const img of await images.all()){await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);}
