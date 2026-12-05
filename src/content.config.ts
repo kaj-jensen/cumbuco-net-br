@@ -105,6 +105,8 @@ const properties = defineCollection({
   schema: z.object({
     slug: z.string(),
     postId: z.string(),
+    status: publicationStatus.optional(),
+    publishOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     title: z.string(),
     canonical: z.string().url(),
     legacyUrl: z.string().url(),
