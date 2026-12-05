@@ -106,7 +106,7 @@ const propertyStructuredData = [
 <BaseLayout title={p.seo.title || p.title} description={p.seo.description} canonical={`/properties/${p.slug}/`} image={p.gallery[0].src} imageAlt={`${p.title} para aluguel por temporada em Cumbuco`} structuredData={propertyStructuredData} analyticsProperty={p.slug} preloadImage={p.gallery[0].srcset ? undefined : optimizedHero.avif}>
   <section class="property-head">
     <div class="shell">
-      <p class="eyebrow">{typeLabel} · Cumbuco, Ceará</p>
+      <p class="eyebrow">Aluguel por temporada · {typeLabel} · Cumbuco, Ceará</p>
       <div class="title-row"><h1>{p.title}</h1><a class="button" href="#enquire" data-track="availability_jump" data-track-property={p.slug} data-track-source="hero_consult">Consultar este imóvel</a></div>
       <ul class="quick-facts">{p.metrics.guests != null && <li>{p.occupancyLabel ?? `${p.metrics.guests} hóspedes`}</li>}<li>{p.metrics.bedrooms} quartos</li>{p.metrics.baths != null && <li>{p.metrics.baths} banheiros</li>}<li>{p.gallery.length} fotos</li></ul>
       {p.slug.startsWith("dream-village-") && <DreamVillageOccupancy />}
