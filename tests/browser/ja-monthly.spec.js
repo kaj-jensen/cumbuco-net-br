@@ -26,7 +26,7 @@ test('JA rentals show monthly terms, own enquiry routing, canonical and translat
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   expect(await page.locator('body').innerText()).not.toMatch(/Jeanderson|98568.?2519|17222/);
   const structured=await page.locator('script[type="application/ld+json"]').allTextContents();
-  if(pt)await expect(page.locator('.mobile-property-actions a').first()).toHaveAttribute('href','#enquire');
+  if(pt)await expect(page.locator('.sticky-enquiry__primary')).toHaveAttribute('href','#enquire');
   if(item.identifier==='P001-004'){
    const start=new Date();start.setDate(start.getDate()+10);const end=new Date(start);end.setMonth(end.getMonth()+2);
    const iso=d=>d.toISOString().slice(0,10);

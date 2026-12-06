@@ -1,0 +1,57 @@
+---
+interface Props { title: string; slug: string; whatsappUrl: string; detail?: string; longTerm?: boolean; }
+const { title, slug, whatsappUrl, detail, longTerm = false } = Astro.props;
+---
+
+<div class="sticky-enquiry" data-sticky-enquiry hidden>
+  <div class="sticky-enquiry__inner">
+    <p class="sticky-enquiry__text"><strong>{title}</strong>{detail && <span>{detail}</span>}</p>
+    <nav class="sticky-enquiry__actions" aria-label={`Ações rápidas para ${title}`}>
+      <a class="sticky-enquiry__whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={`Perguntar sobre ${title} pelo WhatsApp (abre em nova aba)`} data-track="property_whatsapp_open" data-track-property={slug} data-track-source="sticky_whatsapp">WhatsApp</a>
+      <a class="button sticky-enquiry__primary" href={longTerm ? "#enquire" : "#availability"} data-track="availability_jump" data-track-property={slug} data-track-source="sticky_dates">{longTerm ? "Consultar locação" : "Ver datas e consultar"}</a>
+    </nav>
+  </div>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-enquiry]');
+  const headButton = document.querySelector('.title-row .button');
+  const enquiry = document.getElementById('enquire');
+  const footer = document.querySelector('body > footer, footer');
+  if (bar && 'IntersectionObserver' in window) {
+    const visible = new Map<Element, boolean>();
+    const update = () => {
+      const headShown = headButton ? visible.get(headButton) ?? true : false;
+      const endReached = (enquiry && visible.get(enquiry)) || (footer && visible.get(footer));
+      const show = !headShown && !endReached;
+      bar.hidden = false;
+      bar.classList.toggle('is-visible', show);
+      bar.inert = !show;
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
+      update();
+    });
+    [headButton, enquiry, footer].forEach((element) => element && observer.observe(element));
+  }
+</script>
+
+<style>
+  .sticky-enquiry { position: fixed; z-index: 900; left: 0; right: 0; bottom: 0; padding: 0.65rem clamp(0.75rem, 3vw, 1.5rem) calc(0.65rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgb(255 253 248 / 96%); box-shadow: 0 -0.5rem 1.75rem rgb(6 79 85 / 14%); backdrop-filter: blur(0.6rem); transform: translateY(110%); transition: transform 220ms ease; }
+  .sticky-enquiry.is-visible { transform: translateY(0); }
+  .sticky-enquiry__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 72rem; margin-inline: auto; }
+  .sticky-enquiry__text { display: grid; min-width: 0; margin: 0; line-height: 1.25; }
+  .sticky-enquiry__text strong { overflow: hidden; color: var(--ocean-deep); font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; text-overflow: ellipsis; white-space: nowrap; }
+  .sticky-enquiry__text span { color: var(--ink-soft); font-size: 0.8rem; }
+  .sticky-enquiry__actions { display: flex; flex: 0 0 auto; align-items: center; gap: 0.6rem; }
+  .sticky-enquiry__whatsapp { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0 1rem; border: 1px solid #1f8f4e; border-radius: 999px; color: #146c3a; font-weight: 800; text-decoration: none; }
+  .sticky-enquiry__whatsapp:hover { background: #e7f6ec; }
+  .sticky-enquiry__primary { min-height: 2.75rem; white-space: nowrap; }
+  @media (max-width: 620px) {
+    .sticky-enquiry__text { display: none; }
+    .sticky-enquiry__actions { flex: 1 1 auto; }
+    .sticky-enquiry__whatsapp, .sticky-enquiry__primary { flex: 1 1 0; justify-content: center; padding-inline: 0.75rem; }
+    .sticky-enquiry__primary { flex-grow: 1.6; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sticky-enquiry { transition: none; } }
+</style>

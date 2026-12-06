@@ -45,7 +45,8 @@ test('shared catalogue and language switch cover every published property',async
  const catalogue=JSON.parse(readFileSync('src/config/property-catalogue.json','utf8'));
  const otherLanguage='en';
  await page.goto('/');
- await expect(page.locator('.property-grid .card h3 a')).toHaveCount(catalogue.length);
+ await expect(page.locator('.property-grid .card h3 a')).toHaveCount(Math.min(6, catalogue.length));
+ await expect(page.locator('.view-all a')).toHaveText(`Ver todos os ${catalogue.length} imóveis`);
  await expect(page.locator('.featured-label, .card--featured')).toHaveCount(0);
  await expect(page.locator('.language-switch')).toBeVisible();
  await expect(page.locator('.language-switch')).toHaveText('EN');
@@ -92,4 +93,19 @@ test('enquiry security loads near the form without delaying property photos', as
  await expect.poll(()=>requests.length).toBe(1);
  await page.locator('input[name=arrival]').focus();
  expect(requests).toHaveLength(1);
+});
+
+
+test('paged calendar and sticky enquiry bar', async ({page,isMobile}) => {
+ await page.goto('/properties/villa-branca/');
+ await expect(page.locator('[data-calendar-months] .month')).toHaveCount(isMobile?1:2);
+ const bar=page.locator('[data-sticky-enquiry]');
+ await page.evaluate(()=>scrollTo(0,0));
+ await expect(bar).not.toHaveClass(/is-visible/);
+ await page.locator('#availability').evaluate(e=>e.scrollIntoView());
+ await expect(bar).toHaveClass(/is-visible/);
+ await expect(bar.getByRole('link',{name:/WhatsApp/})).toHaveAttribute('href',/wa\.me\/5585988139402/);
+ await expect(bar.locator('.sticky-enquiry__primary')).toHaveText('Ver datas e consultar');
+ await page.locator('#enquire').scrollIntoViewIfNeeded();
+ await expect(bar).not.toHaveClass(/is-visible/);
 });

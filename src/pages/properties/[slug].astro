@@ -7,6 +7,7 @@ import PropertyVideos from "../../components/PropertyVideos.astro";
 import DreamVillageOccupancy from "../../components/DreamVillageOccupancy.astro";
 import AvailabilityCalendar from "../../components/AvailabilityCalendar.astro";
 import EnquiryForm from "../../components/EnquiryForm.astro";
+import StickyEnquiryBar from "../../components/StickyEnquiryBar.astro";
 import VillaBrancaReviews from "../../components/VillaBrancaReviews.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { brazilianPropertySlugs } from "../../config/site";
@@ -256,10 +257,15 @@ const propertyStructuredData = [
       <EnquiryForm property={enquiryTitle} slug={p.slug} maxGuests={p.metrics.guests} longTerm={longTerm} />
     </div>
   </section>
-  <nav class="mobile-property-actions" aria-label={`Ações rápidas para ${p.title}`}>
-    <a href={longTerm ? "#enquire" : "#availability"} data-track="availability_jump" data-track-property={p.slug} data-track-source="sticky_dates">{longTerm ? "Consultar locação" : "Ver datas"}</a>
-    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-track="property_whatsapp_open" data-track-property={p.slug} data-track-source="sticky_whatsapp">WhatsApp</a>
-  </nav>
+  <StickyEnquiryBar
+    title={p.title}
+    slug={p.slug}
+    whatsappUrl={whatsappUrl}
+    longTerm={longTerm}
+    detail={longTerm
+      ? `${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(p.monthlyRentBrl!)} por mês`
+      : [p.metrics.guests != null && (p.occupancyLabel ?? `${p.metrics.guests} hóspedes`), p.metrics.bedrooms != null && `${p.metrics.bedrooms} ${p.metrics.bedrooms === 1 ? "quarto" : "quartos"}`].filter(Boolean).join(" · ")}
+  />
 </BaseLayout>
 
 <style>
@@ -362,7 +368,6 @@ const propertyStructuredData = [
   .villa-notes > div { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); }
   .villa-notes h3 { font-size: 1.15rem; }
   .villa-notes p { margin-top: 0.55rem; color: var(--ink-soft); font-size: 0.85rem; }
-  .mobile-property-actions { display: none; }
   @media (max-width: 780px) {
     .title-row { grid-template-columns: 1fr; align-items: start; gap: 1.25rem; }
     .title-row .button { width: fit-content; }
@@ -388,9 +393,6 @@ const propertyStructuredData = [
     .whatsapp-contact { grid-template-columns: auto minmax(0, 1fr); padding: 1rem; }
     .whatsapp-arrow { display: none; }
     .whatsapp-copy > span { margin-top: 0.2rem; }
-    .mobile-property-actions { position: fixed; z-index: 30; right: 0.7rem; bottom: 0.7rem; left: 0.7rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.55rem; border: 1px solid rgb(255 255 255 / 22%); border-radius: 1rem; background: rgb(6 79 85 / 94%); box-shadow: 0 1rem 2.5rem rgb(0 32 35 / 30%); backdrop-filter: blur(0.7rem); }
-    .mobile-property-actions a { display: grid; min-height: 2.8rem; place-items: center; border-radius: 0.7rem; background: white; color: var(--ocean-deep); font-size: 0.86rem; font-weight: 900; text-decoration: none; }
-    .mobile-property-actions a:last-child { background: #25d366; color: #073f27; }
     .villa-highlights { grid-template-columns: 1fr; }
     .villa-highlights article { min-height: auto; border-right: 0; border-bottom: 1px solid rgb(255 255 255 / 16%); }
     .villa-highlights article:last-child { border-bottom: 0; }

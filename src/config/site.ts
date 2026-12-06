@@ -50,6 +50,8 @@ export type PropertyType = "apartment" | "house" | "villa";
 
 // Both language sites use the same approved property identities and order.
 export const propertyDisplayOrder = catalogue.map((property) => property.pt);
+// Homes shown on the homepage, in this order. Every published rental stays listed on /properties/.
+export const homepageFeaturedSlugs = ["villa-branca", "beach-sun-cumbuco", "casa-chick", "breezes-cumbuco", "casa-maria-flor-cumbuco", "casa-jardim-das-palmeiras"];
 export const publishedPropertySlugs = new Set(propertyDisplayOrder);
 export const comparePropertyEntries = (a: any, b: any) => {
   const aSlug = a.data?.slug ?? a.slug;

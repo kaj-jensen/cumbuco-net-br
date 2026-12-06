@@ -5,10 +5,14 @@ import PropertyCard from "../components/PropertyCard.astro";
 import VillaBrancaReviews from "../components/VillaBrancaReviews.astro";
 import DestinationEssentials from "../components/DestinationEssentials.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { brazilianPropertySlugs, propertyDisplayOrder, site } from "../config/site";
+import { brazilianPropertySlugs, homepageFeaturedSlugs, propertyDisplayOrder, site } from "../config/site";
 
 const properties = (await getPublishedProperties()).filter((item) => brazilianPropertySlugs.has(item.data.slug));
-const featured = propertyDisplayOrder.map((slug) => properties.find((item) => item.data.slug === slug)).filter(Boolean);
+const ordered = propertyDisplayOrder.map((slug) => properties.find((item) => item.data.slug === slug)).filter(Boolean);
+const featuredPicks = homepageFeaturedSlugs.map((slug) => ordered.find((item) => item.data.slug === slug)).filter(Boolean);
+const featured = [...featuredPicks, ...ordered.filter((item) => !featuredPicks.includes(item))].slice(0, 6);
+const villaCount = properties.filter((item) => item.data.propertyType === "villa").length;
+const apartmentCount = properties.filter((item) => item.data.propertyType === "apartment").length;
 const hero = "/images/content/cumbuco/sunny-kitesurfing-1440.jpg";
 const heroSmall = "/images/content/cumbuco/sunny-kitesurfing-720.jpg";
 const heroLarge = "/images/content/cumbuco/sunny-kitesurfing-1440.jpg";
@@ -65,9 +69,14 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
     <div class="shell">
       <div class="section-heading">
         <div><p class="eyebrow">Nossos imóveis</p><h2>Encontre seu lugar perto do mar.</h2></div>
-        <div class="property-heading-actions"><a class="text-link" href="/casas-de-praia-cumbuco/">Villas com piscina →</a><a class="button button--ghost" href="/properties/">Ver todos os imóveis</a></div>
+        <div class="property-heading-actions"><a class="text-link" href="/casas-de-praia-cumbuco/">Villas com piscina →</a></div>
       </div>
+      <nav class="type-grid" aria-label="Ver imóveis por tipo">
+        <a href="/listings/villa/"><span>{villaCount} imóveis</span><h3>Villas</h3><p>Espaço, piscinas privativas e conforto para todo o grupo.</p></a>
+        <a href="/listings/apartment/"><span>{apartmentCount} imóveis</span><h3>Apartamentos</h3><p>Praticidade perto da praia, de piscinas, jardins e da vila.</p></a>
+      </nav>
       <div class="property-grid">{featured.map((property) => <PropertyCard property={property} />)}</div>
+      <div class="view-all"><a class="button" href="/properties/">Ver todos os {properties.length} imóveis</a></div>
     </div>
   </section>
 
@@ -110,16 +119,6 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
   <section class="section reviews-section">
     <div class="shell">
       <VillaBrancaReviews />
-    </div>
-  </section>
-
-  <section class="section stay-types">
-    <div class="shell">
-      <p class="eyebrow">Escolha seu ritmo</p>
-      <div class="type-grid">
-        <a href="/listings/villa/"><span>01</span><h3>Villas</h3><p>Espaço, piscinas privativas e conforto para todo o grupo.</p></a>
-        <a href="/listings/apartment/"><span>02</span><h3>Apartamentos</h3><p>Praticidade perto da praia, de piscinas, jardins e da vila.</p></a>
-      </div>
     </div>
   </section>
 
@@ -199,15 +198,15 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
   .destination-picture--portrait { position: absolute; bottom: 0; left: 0; width: min(45%, 17rem); height: 23rem; border: 0.45rem solid var(--paper); }
   .destination-note { position: absolute; right: 1.5rem; bottom: 0; max-width: 12rem; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.35; }
   .destination-note span { display: block; color: var(--coral); font-family: "Fraunces", Georgia, serif; font-size: 1.8rem; }
-  .type-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; border-block: 1px solid var(--line); }
   .reviews-section { padding-bottom: clamp(1.75rem, 3vw, 2.75rem); }
-  .stay-types { padding-top: clamp(1.75rem, 3vw, 2.75rem); }
-  .type-grid a { padding: 2.25rem; border-right: 1px solid var(--line); text-decoration: none; }
-  .type-grid a:last-child { border-right: 0; }
-  .type-grid span { color: var(--coral); font-size: 0.72rem; font-weight: 800; }
-  .type-grid h3 { margin-top: 3rem; }
-  .type-grid p { margin-top: 0.75rem; color: var(--ink-soft); }
-  .type-grid a:hover { background: var(--sand); }
+  .type-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .type-grid a { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0.15rem 1rem; padding: 1.1rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: rgb(255 255 255 / 70%); text-decoration: none; transition: border-color 150ms ease, background 150ms ease; }
+  .type-grid span { grid-column: 1 / -1; color: var(--coral); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .type-grid h3 { font-size: 1.5rem; }
+  .type-grid h3::after { content: " →"; color: var(--ocean); }
+  .type-grid p { color: var(--ink-soft); font-size: 0.92rem; }
+  .type-grid a:hover { border-color: var(--ocean); background: white; }
+  .view-all { display: flex; justify-content: center; margin-top: 2.25rem; }
   .quote-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(3rem, 8vw, 7rem); align-items: start; }
   .quote-grid h2 { max-width: 13ch; }
   .quote-copy { display: grid; gap: 1.25rem; color: var(--ink-soft); font-size: 1.05rem; }
@@ -227,15 +226,19 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
   .cta .eyebrow { color: #ffd46c; }
   .cta-inner > div > p:last-child { max-width: 37rem; margin-top: 1.25rem; color: rgb(255 255 255 / 82%); font-size: 1.05rem; }
   @media (max-width: 850px) {
-    .destination-layout, .type-grid, .quote-grid, .owner-strip__inner { grid-template-columns: 1fr; }
+    .destination-layout, .quote-grid, .owner-strip__inner { grid-template-columns: 1fr; }
     .owner-strip__inner { align-items: start; }
     .owner-strip .button { width: fit-content; }
     .destination-copy { max-width: 38rem; }
     .destination-collage { min-height: 29rem; }
-    .type-grid a { border-right: 0; border-bottom: 1px solid var(--line); }
-    .type-grid a:last-child { border-bottom: 0; }
+    .type-grid a { grid-template-columns: 1fr; }
   }
   @media (max-width: 620px) {
+    .type-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .type-grid a { padding: 0.9rem 1rem; }
+    .type-grid p { display: none; }
+    .type-grid h3 { font-size: 1.2rem; }
+    .view-all .button { width: 100%; justify-content: center; }
     .hero { min-height: 43rem; }
     .hero-content { padding-block: 4rem 2.5rem; }
     .hero-actions, .cta-inner { align-items: stretch; flex-direction: column; }
