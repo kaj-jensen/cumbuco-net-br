@@ -25,12 +25,12 @@
     "release:prepare": "node scripts/prepare-release.mjs"
   },
   "dependencies": {
-    "astro": "7.4.13"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "sharp": "0.35.6",
-    "wrangler": "4.169.1",
-    "@playwright/test": "1.65.1"
+    "wrangler": "4.171.0",
+    "@playwright/test": "1.65.2"
   },
   "engines": {
     "node": ">=22.12.0"
