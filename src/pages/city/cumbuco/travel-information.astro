@@ -1,5 +1,6 @@
 ---
 import DestinationGuideNav from "../../../components/DestinationGuideNav.astro";
+import GuideRentalPicks from "../../../components/GuideRentalPicks.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 const title = "Viagem a Cumbuco: Aeroporto, Clima, Dinheiro e Bagagem";
@@ -77,6 +78,8 @@ const structuredData = [
   </section>
 
   <DestinationGuideNav current="travel-information" />
+
+  <GuideRentalPicks heading="Escolha sua base antes de viajar" description="Compare uma casa para grupos e apartamentos para uma estadia menor. Confirme transporte, localização e horários com a equipe." slugs={["villa-branca","dream-village-301-v","dream-village-301-h"]} linkLabel="Ver opções de hospedagem" />
 
   <section class="quick-facts" aria-label="Informações essenciais para viajar a Cumbuco">
     <div class="shell fact-grid">

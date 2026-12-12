@@ -1,9 +1,10 @@
 ---
 import DestinationGuideNav from "../../../components/DestinationGuideNav.astro";
+import GuideRentalPicks from "../../../components/GuideRentalPicks.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
-const title = "Praias e Lagoas de Cumbuco: Onde Nadar, Relaxar e Explorar";
-const description = "Conheça a Praia de Cumbuco, as dunas e lagoas de água doce. Veja o que cada paisagem oferece, como as condições mudam e como visitar com responsabilidade.";
+const title = "Praias de Cumbuco: Onde Ir, Lagoas e Dicas Locais";
+const description = "Conheça a Praia do Cumbuco, a Lagoa do Parnamirim e o Cauípe. Veja dicas de banho, passeios, condições locais e onde ficar na região.";
 const image = "/images/content/cumbuco/local-beach-1440.jpg";
 const faqItems = [
   { question: "A Praia de Cumbuco é segura para banho?", answer: "As condições variam conforme vento, maré, ondas, correntes e o trecho da praia. Escolha uma área movimentada, pergunte localmente, supervisione as crianças e não entre quando o mar estiver além da sua capacidade." },
@@ -38,6 +39,8 @@ const structuredData = [
   </section>
 
   <DestinationGuideNav current="beaches" />
+
+  <GuideRentalPicks heading="Hospedagem frente ao mar" description="Compare casas e apartamentos anunciados frente ao mar. Confira o acesso à areia e as condições da praia antes de escolher." slugs={["villa-branca","dream-village-301-v","dream-village-401-h"]} linkLabel="Comparar imóveis no Cumbuco" />
 
   <section class="section">
     <div class="shell intro-grid">

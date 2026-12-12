@@ -1,0 +1,36 @@
+---
+import PropertyCard from "./PropertyCard.astro";
+import { getPublishedProperties } from "../lib/published-properties";
+import { brazilianPropertySlugs } from "../config/site";
+
+interface Props {
+  heading: string;
+  description: string;
+  slugs: string[];
+  link?: string;
+  linkLabel?: string;
+}
+const { heading, description, slugs, link = "/properties/", linkLabel = "Ver todos os imóveis" } = Astro.props;
+const inventory = (await getPublishedProperties()).filter(({ data }) =>
+  data.rentalPurpose === "holiday" && brazilianPropertySlugs.has(data.slug)
+);
+const choices = slugs.flatMap(slug => inventory.filter(({ data }) => data.slug === slug)).slice(0, 3);
+---
+{choices.length > 0 && (
+  <section class="section section--sand" data-guide-stays>
+    <div class="shell">
+      <div class="section-heading">
+        <div><p class="eyebrow">Onde ficar no Cumbuco</p><h2>{heading}</h2></div>
+        <p class="section-intro">{description}</p>
+      </div>
+      <div class="property-grid">{choices.map(property => <PropertyCard property={property} />)}</div>
+      <div class="guide-stay-actions">
+        <a class="button" href={link}>{linkLabel}</a>
+        <a class="button button--ghost" href="/contact-cumbuco-rentals/">Consultar datas e valores</a>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .guide-stay-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+</style>

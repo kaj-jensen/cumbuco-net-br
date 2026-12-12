@@ -1,6 +1,7 @@
 ---
 import BusinessHighlights from "../../../components/BusinessHighlights.astro";
 import DestinationGuideNav from "../../../components/DestinationGuideNav.astro";
+import GuideRentalPicks from "../../../components/GuideRentalPicks.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 const title = "Kitesurf em Cumbuco: Temporada de Vento, Aulas e Segurança";
@@ -39,6 +40,8 @@ const structuredData = [
   </section>
 
   <DestinationGuideNav current="kiteboarding" />
+
+  <GuideRentalPicks heading="Apartamentos para sua viagem de kitesurf" description="Veja opções frente ao mar e confirme diretamente o espaço para guardar, lavar e secar equipamentos, além do acesso aos pontos de saída." slugs={["dream-village-301-v","dream-village-301-h","dream-village-401-h"]} linkLabel="Ver imóveis no Cumbuco" />
 
   <section class="facts">
     <div class="shell fact-grid"><p><strong>Julho–dezembro</strong><span>principal temporada de vento</span></p><p><strong>Água quente</strong><span>durante todo o ano</span></p><p><strong>Praia + lagoas</strong><span>habilidades e condições diferentes</span></p><p><strong>Aulas primeiro</strong><span>para todo iniciante</span></p></div>
