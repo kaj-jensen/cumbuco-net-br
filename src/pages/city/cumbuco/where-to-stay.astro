@@ -7,12 +7,12 @@ import DestinationGuideNav from "../../../components/DestinationGuideNav.astro";
 import PropertyCard from "../../../components/PropertyCard.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
-const title = "Onde Ficar em Cumbuco: Villas e Aluguéis à Beira-Mar";
-const description = "Compare o centro de Cumbuco, condomínios à beira-mar, villas. Escolha a localização e o imóvel ideais para suas férias na praia.";
+const title = "Onde Ficar no Cumbuco: Casas de Praia e Apartamentos";
+const description = "Compare casas de praia, apartamentos e condomínios no Cumbuco. Escolha a hospedagem pela localização, tamanho do grupo e estilo de viagem.";
 const image = "/images/content/cumbuco/local-accommodation-1440.jpg";
 
 const properties = await getPublishedProperties();
-const exampleSlugs = ["villa-branca", "dream-village-301-v"];
+const exampleSlugs = ["villa-branca", "casa-jardim-das-palmeiras", "dream-village-301-v"];
 const examples = exampleSlugs
   .map((slug) => properties.find((property) => property.data.slug === slug))
   .filter(Boolean);
@@ -82,6 +82,15 @@ const structuredData = [
   </section>
 
   <DestinationGuideNav current="where-to-stay" />
+
+  <section class="section section--sand" data-dream-village-guide>
+    <div class="shell">
+      <div class="section-heading"><div><p class="eyebrow">Apartamentos por temporada</p><h2>Dream Village Cumbuco: compare as opções.</h2></div></div>
+      <p>Ocupação máxima: apartamentos térreos e do primeiro andar, 4 adultos e 2 crianças de até 6 anos; cobertura, 6 adultos e 2 crianças de até 6 anos. Confira a regra de cada unidade, fotos e calendário antes de pedir cotação.</p>
+      <div class="property-grid">{properties.filter(({data}) => data.slug.startsWith("dream-village-") && data.rentalPurpose === "holiday").map(property => <PropertyCard property={property} />)}</div>
+      <p><a href="/contact-cumbuco-rentals/">Consultar disponibilidade no Dream Village</a></p>
+    </div>
+  </section>
 
   <section class="section intro-section">
     <div class="shell intro-grid">

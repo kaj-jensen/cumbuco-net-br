@@ -1,9 +1,10 @@
 ---
 import DestinationGuideNav from "../../../components/DestinationGuideNav.astro";
+import GuideRentalPicks from "../../../components/GuideRentalPicks.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
-const title = "O que Fazer em Cumbuco: Dunas, Lagoas, Praia e Kitesurf";
-const description = "Planeje o que fazer em Cumbuco: passeios de buggy, lagoas, kitesurf, dias de praia, o centro da vila, Fortaleza e atividades para famílias.";
+const title = "O que Fazer no Cumbuco: Passeios, Buggy e Lagoas";
+const description = "Descubra o que fazer no Cumbuco: passeios de buggy, praias, lagoas e kitesurf. Confira dicas locais e planeje sua estadia no litoral do Ceará.";
 const image = "/images/content/cumbuco/yellow-buggy-1440.jpg";
 const faqItems = [
   { question: "O que fazer em Cumbuco além do kitesurf?", answer: "Explore as dunas com um bugueiro autorizado, visite uma lagoa, almoce sem pressa na praia, caminhe pelo centro, aproveite a piscina do imóvel ou use Cumbuco como base para conhecer Fortaleza e o litoral cearense." },
@@ -38,6 +39,8 @@ const structuredData = [
   </section>
 
   <DestinationGuideNav current="things-to-do" />
+
+  <GuideRentalPicks heading="Casas de praia para famílias e grupos" description="Combine os passeios com dias de descanso na piscina. Compare capacidade e comodidades antes de consultar as datas." slugs={["casa-jardim-das-palmeiras","casa-chick","casa-maria-flor-cumbuco"]} link="/casas-de-praia-cumbuco/" linkLabel="Ver casas de praia com piscina" />
 
   <section class="section">
     <div class="shell intro-grid">
