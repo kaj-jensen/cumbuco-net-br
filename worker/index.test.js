@@ -21,11 +21,11 @@ test("forwards incoming email to both verified contact addresses", async () => {
     async forward(destination) {
       destinations.push(destination);
     },
-  });
+  }, { EMAIL_FORWARD_TO: "owner-one@example.invalid, owner-two@example.invalid" });
 
   assert.deepEqual(destinations.sort(), [
-    "anaceres.teixeira@gmail.com",
-    "kaj.jensen@outlook.com",
+    "owner-one@example.invalid",
+    "owner-two@example.invalid",
   ]);
 });
 
@@ -64,7 +64,7 @@ test("redirects both cumbuco.com.br hostnames to the canonical site in one hop",
     );
     assert.equal(response.status, 301);
     assert.equal(response.headers.get("location"), "https://www.cumbuco.net.br/casas-de-praia-cumbuco/?utm_source=old-domain");
-    assert.equal(response.headers.get("strict-transport-security"), "max-age=15552000");
+    assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000");
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
     assert.equal(response.headers.get("x-frame-options"), "DENY");
   }
@@ -135,7 +135,7 @@ test("adds security headers to production asset responses", async () => {
   const response = await worker.fetch(new Request("https://www.cumbuco.net.br/"), env, context);
 
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get("strict-transport-security"), "max-age=15552000");
+  assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000");
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(response.headers.get("x-robots-tag"), null);
 });
@@ -269,6 +269,7 @@ test("validates Turnstile and sends a structured rental enquiry", async () => {
   const configuredEnv = {
     ...env,
     TURNSTILE_SECRET_KEY: "test-secret",
+    EMAIL_FORWARD_TO: "owner-one@example.invalid,owner-two@example.invalid",
     EMAIL: { send: async (message) => { sent.push(message); return { messageId: "test-id" }; } },
   };
   const today = currentDateInFortaleza();
@@ -309,8 +310,8 @@ test("validates Turnstile and sends a structured rental enquiry", async () => {
     assert.equal((await response.json()).ok, true);
     assert.equal(sent.length, 2);
     assert.deepEqual(sent.map((message) => message.to).sort(), [
-      "anaceres.teixeira@gmail.com",
-      "kaj.jensen@outlook.com",
+      "owner-one@example.invalid",
+      "owner-two@example.invalid",
     ]);
     assert.equal(sent[0].from.email, "enquiries@cumbuco.net.br");
     assert.equal(sent[0].replyTo.email, "guest@example.com");
@@ -332,6 +333,7 @@ test("rejects invalid enquiry fields before sending email", async () => {
     {
       ...env,
       TURNSTILE_SECRET_KEY: "test-secret",
+    EMAIL_FORWARD_TO: "owner-one@example.invalid,owner-two@example.invalid",
       EMAIL: { send: async () => { sent = true; } },
     },
     context,
@@ -417,4 +419,8 @@ test("former house categories redirect directly to villas", async () => {
     assert.equal(response.status, 301);
     assert.equal(response.headers.get("location"), "https://www.cumbuco.net.br/listings/villa/");
   }
+});
+
+test("does not send enquiries or forward mail when EMAIL_FORWARD_TO is missing", async () => {
+  await assert.rejects(worker.email({ async forward() { assert.fail("must not forward"); } }, {}), /EMAIL_FORWARD_TO/);
 });
