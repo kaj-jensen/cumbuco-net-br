@@ -26,10 +26,14 @@ const CONTENT_SECURITY_POLICY = [
 ].join("; ");
 
 const LEGACY_QUERY_PARAMETERS = ["currency", "mode"];
-const EMAIL_FORWARDING_DESTINATIONS = [
-  "anaceres.teixeira@gmail.com",
-  "kaj.jensen@outlook.com",
-];
+// Recipient addresses live in the Worker secret EMAIL_FORWARD_TO
+// (comma-separated) so they are not published in this public repository.
+function emailForwardingDestinations(env) {
+  return String(env?.EMAIL_FORWARD_TO || "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+}
 const ENQUIRY_FROM = { email: "enquiries@cumbuco.net.br", name: "Cumbuco Aluguéis" };
 const REPORT_FROM = { email: "reports@cumbuco.net.br", name: "Cumbuco Aluguéis" };
 const SHARED_AVAILABILITY_ORIGIN = "https://www.cumbuco.net";
@@ -121,7 +125,7 @@ async function secureResponse(response, { preview = false } = {}) {
   if (response.status === 304) headers.delete("content-security-policy");
   headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
   headers.set("referrer-policy", "strict-origin-when-cross-origin");
-  headers.set("strict-transport-security", "max-age=15552000");
+  headers.set("strict-transport-security", "max-age=31536000");
   headers.set("x-content-type-options", "nosniff");
   headers.set("x-frame-options", "DENY");
   headers.set("x-permitted-cross-domain-policies", "none");
@@ -333,7 +337,7 @@ async function enquiry(request, env) {
   const rejected = await requestGate(request, env);
   if (rejected) return rejected;
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) return json({ error: "Expected JSON." }, 415);
-  if (!env.EMAIL || !env.TURNSTILE_SECRET_KEY) {
+  if (!env.EMAIL || !env.TURNSTILE_SECRET_KEY || emailForwardingDestinations(env).length === 0) {
     return json({ error: "Email enquiries are temporarily unavailable. Please use WhatsApp." }, 503);
   }
   const contentLength = Number(request.headers.get("content-length") || 0);
@@ -401,7 +405,7 @@ async function enquiry(request, env) {
   ].map(([label, value]) => `<tr><th align="left" style="padding:6px 12px 6px 0">${label}</th><td style="padding:6px 0">${escapeHtml(value)}</td></tr>`).join("");
 
   try {
-    await Promise.all(EMAIL_FORWARDING_DESTINATIONS.map((destination) => env.EMAIL.send({
+    await Promise.all(emailForwardingDestinations(env).map((destination) => env.EMAIL.send({
       to: destination,
       from: ENQUIRY_FROM,
       replyTo: { email, name },
@@ -516,7 +520,7 @@ async function weeklyFunnelReport(env) {
      GROUP BY property ORDER BY views DESC, property ASC`,
   ).all();
   const report = funnelReportContent(result.results || []);
-  await Promise.all(EMAIL_FORWARDING_DESTINATIONS.map((destination) => env.EMAIL.send({
+  await Promise.all(emailForwardingDestinations(env).map((destination) => env.EMAIL.send({
     to: destination,
     from: REPORT_FROM,
     subject: "Relatório semanal do site — Cumbuco Aluguéis",
@@ -537,7 +541,7 @@ async function monthlySeoReport(env) {
     productionSeoAudit(),
   ]);
   const report = seoReportContent({ rows: result.results || [], audit });
-  await Promise.all(EMAIL_FORWARDING_DESTINATIONS.map((destination) => env.EMAIL.send({
+  await Promise.all(emailForwardingDestinations(env).map((destination) => env.EMAIL.send({
     to: destination,
     from: REPORT_FROM,
     subject: "Relatório mensal de SEO — Cumbuco Aluguéis",
@@ -589,9 +593,13 @@ async function availability(request, env, context) {
 }
 
 const worker = {
-  async email(message) {
+  async email(message, env) {
+    const destinations = emailForwardingDestinations(env);
+    if (destinations.length === 0) {
+      throw new Error("EMAIL_FORWARD_TO is not configured.");
+    }
     const results = await Promise.allSettled(
-      EMAIL_FORWARDING_DESTINATIONS.map((destination) => message.forward(destination)),
+      destinations.map((destination) => message.forward(destination)),
     );
     const failures = results.filter((result) => result.status === "rejected");
     if (failures.length > 0) {
