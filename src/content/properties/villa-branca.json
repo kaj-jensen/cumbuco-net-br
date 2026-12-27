@@ -342,6 +342,11 @@
     }
   ],
   "title": "Villa Branca",
+  "tagline": "De frente para o mar, com piscina",
+  "costs": {
+    "included": "Toalhas para uso na casa e troca semanal de roupa de cama.",
+    "extra": "Eletricidade do ar-condicionado, limpeza final na saída, serviços opcionais e trocas adicionais de roupa de cama em estadias curtas. Confirmamos o custo completo antes da reserva."
+  },
   "youtubeId": "tb9_xVGzMFg",
   "legacyUrl": "https://www.cumbuco.net.br/properties/villa-branca/",
   "propertyType": "villa",

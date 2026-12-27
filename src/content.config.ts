@@ -108,6 +108,9 @@ const properties = defineCollection({
     status: publicationStatus.optional(),
     publishOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     title: z.string(),
+    /** One short line that tells this home apart from the others in lists. */
+    tagline: z.string().max(60).optional(),
+    costs: z.object({ included: z.string(), extra: z.string() }).optional(),
     agentId: z.literal("ja").optional(),
     reference: z.string().regex(/^P001-\d{3}$/).optional(),
     rentalPurpose: z.enum(["holiday", "long-term"]).default("holiday"),

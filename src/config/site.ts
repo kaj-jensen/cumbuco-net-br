@@ -5,6 +5,7 @@ export const site = {
   url: "https://www.cumbuco.net.br",
   phone: "+55 85 98813 9402",
   email: "info@cumbuco.net.br",
+  whatsapp: "https://wa.me/5585988139402",
   description:
     "Villas e apartamentos para aluguel por temporada, com um guia local de Cumbuco, Ceará.",
   locale: "pt-BR",
@@ -40,7 +41,6 @@ export const site = {
   footerNavigation: [
     { label: "Termos e condições", href: "/terms-and-conditions/" },
     { label: "Privacidade e cookies", href: "/privacy-cookies/" },
-    { label: "Anuncie seu imóvel", href: "/list-your-property/" },
     { label: "Parceiros", href: "/featured-partners/" },
   ],
 } as const;
