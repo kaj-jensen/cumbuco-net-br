@@ -1,6 +1,6 @@
 ---
-interface Props { title: string; slug: string; whatsappUrl: string; detail?: string; longTerm?: boolean; }
-const { title, slug, whatsappUrl, detail, longTerm = false } = Astro.props;
+interface Props { title: string; slug: string; whatsappUrl: string; detail?: string; longTerm?: boolean; hasCalendar?: boolean; }
+const { title, slug, whatsappUrl, detail, longTerm = false, hasCalendar = false } = Astro.props;
 ---
 
 <div class="sticky-enquiry" data-sticky-enquiry hidden>
@@ -8,7 +8,7 @@ const { title, slug, whatsappUrl, detail, longTerm = false } = Astro.props;
     <p class="sticky-enquiry__text"><strong>{title}</strong>{detail && <span>{detail}</span>}</p>
     <nav class="sticky-enquiry__actions" aria-label={`Ações rápidas para ${title}`}>
       <a class="sticky-enquiry__whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={`Perguntar sobre ${title} pelo WhatsApp (abre em nova aba)`} data-track="property_whatsapp_open" data-track-property={slug} data-track-source="sticky_whatsapp">WhatsApp</a>
-      <a class="button sticky-enquiry__primary" href={longTerm ? "#enquire" : "#availability"} data-track="availability_jump" data-track-property={slug} data-track-source="sticky_dates">{longTerm ? "Consultar locação" : "Ver datas e consultar"}</a>
+      <a class="button sticky-enquiry__primary" href={hasCalendar ? "#availability" : "#enquire"} data-track="availability_jump" data-track-property={slug} data-track-source="sticky_dates">{hasCalendar ? "Ver datas e consultar" : longTerm ? "Consultar locação" : "Consultar datas"}</a>
     </nav>
   </div>
 </div>

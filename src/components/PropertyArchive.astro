@@ -12,8 +12,6 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
 <section class="section section--archive">
   <div class="shell">
     <form class="filters" data-rental-filters aria-label="Filtrar imóveis">
-      <label><span>Chegada</span><input type="date" name="arrival" /></label>
-      <label><span>Saída</span><input type="date" name="departure" /></label>
       <label>
         <span>Hóspedes</span>
         <select name="guests"><option value="">Todos</option>{[2, 4, 6, 8, 10, 14, 20].map((count) => <option value={count}>{count} hóspedes</option>)}</select>
@@ -46,11 +44,9 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
 </section>
 
 <script>
-  import { linkDateInputs, stayFromQuery } from "../lib/stay-dates";
-
   const form = document.querySelector<HTMLFormElement>("[data-rental-filters]");
   if (form) {
-    const names = ["arrival", "departure", "guests", "bedrooms", "type", "stay"];
+    const names = ["guests", "bedrooms", "type", "stay"];
     const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
     const cards = [...document.querySelectorAll<HTMLElement>("[data-rental-results] .card")];
     const count = document.querySelector<HTMLElement>("[data-result-count]");
@@ -63,7 +59,6 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
       const control = field(name);
       if (control && params.has(name)) control.value = params.get(name) || "";
     }
-    linkDateInputs(field("arrival") as HTMLInputElement, field("departure") as HTMLInputElement);
 
     const apply = () => {
       const value = (name: string) => field(name)?.value || "";
@@ -87,16 +82,9 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
       const search = query.toString();
       history.replaceState(null, "", search ? `?${search}` : location.pathname);
 
-      const stay = stayFromQuery(location.search);
-      for (const card of cards) {
-        card.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-          link.search = stay && card.dataset.rentalPurpose === "holiday" ? `?arrival=${stay.arrival}&departure=${stay.departure}` : "";
-        });
-      }
-
       if (count) {
         count.textContent = search
-          ? `${shown} de ${count.dataset.total} imóveis para sua busca.${stay ? " Abra um imóvel para ver se suas datas estão livres." : ""}`
+          ? `${shown} de ${count.dataset.total} imóveis para sua busca.`
           : allText;
       }
       if (clear) clear.hidden = !search;
@@ -108,7 +96,7 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
     clear?.addEventListener("click", () => {
       names.forEach((name) => { const control = field(name); if (control) control.value = ""; });
       apply();
-      field("arrival")?.focus();
+      field("guests")?.focus();
     });
     if (names.some((name) => field(name)?.value)) apply();
   }
@@ -121,7 +109,7 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
   .section--archive { padding-top: 1.75rem; }
   .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.9rem; padding: 1.15rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
   .filters label { display: grid; gap: 0.3rem; min-width: 0; font-size: 0.84rem; font-weight: 700; }
-  .filters input, .filters select { width: 100%; min-width: 0; min-height: 2.9rem; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 400; }
+  .filters select { width: 100%; min-width: 0; min-height: 2.9rem; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 400; }
   .filters select:disabled { opacity: 0.5; }
   .archive-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; margin-block: 1.25rem 1.5rem; color: var(--ink-soft); font-size: 0.95rem; }
   .archive-head a { color: var(--ocean); font-weight: 700; text-underline-offset: 0.2em; }

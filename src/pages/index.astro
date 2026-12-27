@@ -2,7 +2,7 @@
 import { getPublishedProperties } from "../lib/published-properties";
 import { getCollection } from "astro:content";
 import PropertyCard from "../components/PropertyCard.astro";
-import StaySearch from "../components/StaySearch.astro";
+import HomeSearch from "../components/HomeSearch.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { brazilianPropertySlugs, homepageFeaturedSlugs, propertyDisplayOrder, site } from "../config/site";
 
@@ -50,7 +50,7 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
     <div class="shell hero-content">
       <h1>Encontre seu lugar em Cumbuco.</h1>
       <p class="hero-lede">Villas e apartamentos perto do mar, a 30 km de Fortaleza.</p>
-      <StaySearch />
+      <HomeSearch />
     </div>
   </section>
 

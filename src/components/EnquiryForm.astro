@@ -175,12 +175,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAA
     });
 
     document.addEventListener('availability:dates-selected', (event) => {
-      const detail = (event as CustomEvent<{ slug?: string; arrival?: string; departure?: string; keepScroll?: boolean }>).detail;
+      const detail = (event as CustomEvent<{ slug?: string; arrival?: string; departure?: string }>).detail;
       if (!detail || detail.slug !== form.dataset.propertySlug || !detail.arrival || !detail.departure) return;
       arrival.value = detail.arrival;
       arrival.dispatchEvent(new Event('change', { bubbles: true }));
       departure.value = detail.departure;
-      if (detail.keepScroll) return;
       // Beside the calendar on wide screens the form is already in view.
       form.scrollIntoView({ behavior: 'smooth', block: form.matches('.card') && window.matchMedia('(min-width: 1001px)').matches ? 'nearest' : 'start' });
       window.setTimeout(() => guests.focus({ preventScroll: true }), 450);

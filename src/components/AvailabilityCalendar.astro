@@ -49,8 +49,6 @@ const { property, slug, reservedDates } = Astro.props;
 </section>
 
 <script>
-  import { stayFromQuery } from "../lib/stay-dates";
-
   const calendar = document.querySelector<HTMLElement>('[data-availability-calendar]');
   if (calendar) {
     const slug = calendar.dataset.propertySlug;
@@ -205,12 +203,12 @@ const { property, slug, reservedDates } = Astro.props;
       if (dialogSelection) dialogSelection.textContent = message;
     };
 
-    const announceStay = (keepScroll = false) => {
+    const announceStay = () => {
       const nights = Math.round((Date.parse(selectedDeparture) - Date.parse(selectedArrival)) / 86400000);
       setSelectionText(`${displayDate(selectedArrival)} a ${displayDate(selectedDeparture)}, ${nights} ${nights === 1 ? 'noite' : 'noites'}. Suas datas estão no formulário.`);
       calendar.dispatchEvent(new CustomEvent('availability:dates-selected', {
         bubbles: true,
-        detail: { slug, arrival: selectedArrival, departure: selectedDeparture, keepScroll },
+        detail: { slug, arrival: selectedArrival, departure: selectedDeparture },
       }));
     };
 
@@ -230,22 +228,6 @@ const { property, slug, reservedDates } = Astro.props;
         (window as any).cumbucoTrack?.('dates_selected', slug || '', selectionSource);
       }
       updateSelectedDates();
-    };
-
-    // Dates chosen in the home search or the rentals filter arrive in the page address.
-    const applyRequestedStay = () => {
-      const stay = stayFromQuery(location.search);
-      if (!stay || selectedArrival) return;
-      previewStart = new Date(`${stay.arrival.slice(0, 7)}-01T00:00:00`);
-      renderMonthRange(monthsContainer, previewStart, monthCount());
-      if (!rangeIsAvailable(stay.arrival, stay.departure)) {
-        setSelectionText(`O período de ${displayDate(stay.arrival)} a ${displayDate(stay.departure)} não está livre. Escolha outras datas.`);
-        return;
-      }
-      selectedArrival = stay.arrival;
-      selectedDeparture = stay.departure;
-      updateSelectedDates();
-      announceStay(true);
     };
 
     openDialog?.addEventListener('click', () => {
@@ -294,8 +276,7 @@ const { property, slug, reservedDates } = Astro.props;
       })
       .catch(() => {
         // Imported dates remain visible until the secure Google Calendar feeds are configured.
-      })
-      .finally(applyRequestedStay);
+      });
   }
 </script>
 

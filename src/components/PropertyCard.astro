@@ -1,8 +1,10 @@
 ---
+import { calendarPropertySlugs } from "../config/site";
 interface Props { property: any; priority?: boolean; showPurpose?: boolean; }
 const { property, priority = false, showPurpose = true } = Astro.props;
 const data = property.data ?? property;
 const longTerm = data.rentalPurpose === "long-term";
+const hasCalendar = calendarPropertySlugs.has(data.slug);
 const locationLabel = `${data.location ?? "Cumbuco"}, Ceará`;
 const typeLabel = data.propertyType === "apartment" ? "Apartamento" : "Villa";
 const facts = [
@@ -43,7 +45,7 @@ const cardImageSmallWebp = cardImageSmall.replace(/\.jpg$/, ".webp");
     {data.location !== "Cumbuco" && <p>{locationLabel}</p>}
     {longTerm && data.monthlyRentBrl && <p class="monthly-card-price">{new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(data.monthlyRentBrl)} / mês</p>}
     {facts.length > 0 && <p class="card-facts">{facts.join(", ")}</p>}
-    <a class="card-action" data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_dates" href={`/properties/${data.slug}/${longTerm ? "" : "#availability"}`} aria-label={`${longTerm ? "Ver detalhes" : "Ver datas"}: ${data.title}`}>{longTerm ? "Ver detalhes" : "Ver datas"}</a>
+    <a class="card-action" data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_dates" href={`/properties/${data.slug}/${hasCalendar ? "#availability" : ""}`} aria-label={`${hasCalendar ? "Ver datas" : "Ver detalhes"}: ${data.title}`}>{hasCalendar ? "Ver datas" : "Ver detalhes"}</a>
   </div>
 </article>
 

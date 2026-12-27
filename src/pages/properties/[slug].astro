@@ -11,7 +11,7 @@ import EnquiryForm from "../../components/EnquiryForm.astro";
 import StickyEnquiryBar from "../../components/StickyEnquiryBar.astro";
 import VillaBrancaReviews from "../../components/VillaBrancaReviews.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { brazilianPropertySlugs } from "../../config/site";
+import { brazilianPropertySlugs, calendarPropertySlugs } from "../../config/site";
 export async function getStaticPaths() {
   const properties = (await getPublishedProperties()).filter((item) => brazilianPropertySlugs.has(item.data.slug));
   return properties.map((property) => ({ params: { slug: property.data.slug }, props: { property } }));
@@ -19,6 +19,7 @@ export async function getStaticPaths() {
 const { property } = Astro.props;
 const p = property.data;
 const longTerm = p.rentalPurpose === "long-term";
+const hasCalendar = calendarPropertySlugs.has(p.slug);
 const locationLabel = `${p.location}, Ceará`;
 const enquiryTitle = p.reference ? `${p.title} (${p.reference})` : p.title;
 const heroImages = p.gallery.slice(0, 5);
@@ -164,8 +165,8 @@ const propertyStructuredData = [
         {size && <li><strong>{size}</strong> de área</li>}
       </ul>
       {p.features.length > 0 && <ul class="amenities" aria-label="Comodidades">{p.features.map((feature) => <li>{feature}</li>)}</ul>}
-      {!longTerm && <AvailabilityCalendar property={p.title} slug={p.slug} reservedDates={p.reservedDates} />}
-      {longTerm && <PropertyDescription property={p} stacked />}
+      {hasCalendar && <AvailabilityCalendar property={p.title} slug={p.slug} reservedDates={p.reservedDates} />}
+      {!hasCalendar && <PropertyDescription property={p} stacked />}
     </div>
     <div id="enquire" class="booking-form">
       <EnquiryForm card property={enquiryTitle} slug={p.slug} maxGuests={p.metrics.guests} longTerm={longTerm} />
@@ -178,7 +179,7 @@ const propertyStructuredData = [
     )}
   </section>
 
-  {!longTerm && (
+  {hasCalendar && (
     <section class="section section--sand stay">
       <div class="shell"><PropertyDescription property={p} /></div>
     </section>
@@ -199,6 +200,7 @@ const propertyStructuredData = [
     slug={p.slug}
     whatsappUrl={whatsappUrl}
     longTerm={longTerm}
+    hasCalendar={hasCalendar}
     detail={longTerm
       ? `${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(p.monthlyRentBrl!)} por mês`
       : [p.metrics.guests != null && (p.occupancyLabel ?? `${p.metrics.guests} hóspedes`), p.metrics.bedrooms != null && `${p.metrics.bedrooms} ${p.metrics.bedrooms === 1 ? "quarto" : "quartos"}`].filter(Boolean).join(" · ")}

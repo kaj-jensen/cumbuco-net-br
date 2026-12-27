@@ -110,16 +110,12 @@ test('paged calendar and sticky enquiry bar', async ({page,isMobile}) => {
  await expect(bar).not.toHaveClass(/is-visible/);
 });
 
-const stay=()=>{const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA');};return {arrival:day(40),departure:day(45)};};
-
-test('home search filters rentals and carries dates to the property',async({page})=>{
- await page.route('**/api/availability**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"live":true,"reservedDates":[]}'}));
- const {arrival,departure}=stay();
+test('home search filters rentals by guests and home type',async({page})=>{
  await page.goto('/');
- const search=page.locator('[data-stay-search]');
- await search.locator('[name=arrival]').fill(arrival);
- await search.locator('[name=departure]').fill(departure);
+ const search=page.locator('[data-home-search]');
+ await expect(search.locator('input[type=date]')).toHaveCount(0);
  await search.locator('[name=guests]').selectOption('20');
+ await search.locator('[name=type]').selectOption('villa');
  await search.getByRole('button',{name:'Ver imóveis'}).click();
  await expect(page).toHaveURL(/\/properties\/\?/);
  const visible=page.locator('[data-rental-results] .card:visible');
@@ -127,33 +123,32 @@ test('home search filters rentals and carries dates to the property',async({page
  await expect(page.locator('[data-result-count]')).toContainText('1 de ');
  await page.locator('[data-rental-filters] [name=guests]').selectOption('8');
  expect(await visible.count()).toBeGreaterThan(1);
- await page.locator('.card h3 a[href*="/properties/villa-branca/"]').click();
- await expect(page.locator('input[name=arrival]')).toHaveValue(arrival);
- await expect(page.locator('input[name=departure]')).toHaveValue(departure);
- await expect(page.locator('[data-calendar-selection]')).toContainText('5 noites');
+ await expect(page.locator('[data-rental-filters] input[type=date]')).toHaveCount(0);
+ await expect(page.locator('[data-rental-filters] [name=type]')).toHaveValue('villa');
  await page.goto('/properties/?guests=20&type=apartment');
  await expect(page.locator('[data-no-results]')).toBeVisible();
  await page.locator('[data-clear-filters]').click();
  await expect(page.locator('[data-rental-results] .card[hidden]')).toHaveCount(0);
 });
 
-test('taken dates from the search are not copied into the enquiry',async({page})=>{
- const {arrival,departure}=stay();
- await page.route('**/api/availability**',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({live:true,reservedDates:[arrival]})}));
- await page.goto(`/properties/villa-branca/?arrival=${arrival}&departure=${departure}`);
- await expect(page.locator('[data-calendar-selection]')).toContainText('não está livre');
- await expect(page.locator('input[name=arrival]')).toHaveValue('');
-});
-
 test('choosing calendar dates fills the enquiry form',async({page})=>{
  await page.route('**/api/availability**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"live":true,"reservedDates":[]}'}));
- await page.goto('/properties/casa-chick/');
+ await page.goto('/properties/dream-village-401-h/');
  await page.locator('[data-calendar-open]').click();
  await page.locator('[data-calendar-next]').click();
  const days=page.locator('[data-calendar-dialog-months] .month:visible button.day');
  await days.nth(9).click();await days.nth(13).click();
  await expect(page.locator('input[name=arrival]')).toHaveValue(/^\d{4}-\d{2}-\d{2}$/);
  await expect(page.locator('[data-calendar-selection]')).toContainText('4 noites');
+});
+
+test('homes without our own calendar take dates in the enquiry form only',async({page})=>{
+ await page.goto('/properties/casa-chick/');
+ await expect(page.locator('[data-availability-calendar]')).toHaveCount(0);
+ await expect(page.locator('a[href="#availability"]')).toHaveCount(0);
+ await expect(page.locator('[data-enquiry-form] input[name=arrival]')).toBeVisible();
+ await page.goto('/properties/');
+ await expect(page.locator('.card-action[href$="#availability"]')).toHaveCount(2);
 });
 
 test('final cleaning is listed with the extra costs',async({page})=>{
