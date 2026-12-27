@@ -91,7 +91,7 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 p { margin: 0; }
 
 .shell {
-  width: min(var(--content), calc(100% - 2rem));
+  width: min(var(--content), calc(100% - 2.5rem));
   margin-inline: auto;
 }
 
@@ -167,7 +167,7 @@ p { margin: 0; }
 }
 
 @media (max-width: 620px) {
-  .shell { width: min(100% - 1.25rem, var(--content)); }
+  .shell { width: min(100% - 2.5rem, var(--content)); }
   .property-grid { grid-template-columns: 1fr; }
   .section-heading { align-items: start; flex-direction: column; }
 }

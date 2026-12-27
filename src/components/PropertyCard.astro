@@ -1,11 +1,15 @@
 ---
-interface Props { property: any; priority?: boolean; }
-const { property, priority = false } = Astro.props;
+interface Props { property: any; priority?: boolean; showPurpose?: boolean; }
+const { property, priority = false, showPurpose = true } = Astro.props;
 const data = property.data ?? property;
-const typeLabels = { apartment: "Apartamento", house: "Villa", villa: "Villa" };
 const longTerm = data.rentalPurpose === "long-term";
 const locationLabel = `${data.location ?? "Cumbuco"}, Ceará`;
-const typeLabel = typeLabels[data.propertyType as keyof typeof typeLabels];
+const typeLabel = data.propertyType === "apartment" ? "Apartamento" : "Villa";
+const facts = [
+  data.metrics.guests != null && (data.occupancyLabel ?? `${data.metrics.guests} hóspedes`),
+  data.metrics.bedrooms != null && `${data.metrics.bedrooms} ${data.metrics.bedrooms === 1 ? "quarto" : "quartos"}`,
+  data.metrics.baths != null && `${data.metrics.baths} banheiros`,
+].filter(Boolean);
 const cardImage = data.gallery[0].src.replace(/\.[^.]+$/, "-card.jpg");
 const cardImageSmall = data.gallery[0].src.replace(/\.[^.]+$/, "-card-480.jpg");
 const cardImageAvif = cardImage.replace(/\.jpg$/, ".avif");
@@ -14,8 +18,8 @@ const cardImageWebp = cardImage.replace(/\.jpg$/, ".webp");
 const cardImageSmallWebp = cardImageSmall.replace(/\.jpg$/, ".webp");
 ---
 
-<article class="card" data-rental-purpose={data.rentalPurpose}>
-  <a class="image-link" href={`/properties/${data.slug}/`} data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_image">
+<article class="card" data-rental-purpose={data.rentalPurpose} data-type={data.propertyType === "apartment" ? "apartment" : "villa"} data-guests={data.metrics.guests} data-bedrooms={data.metrics.bedrooms}>
+  <a class="image-link" href={`/properties/${data.slug}/`} aria-label={`Ver ${data.title}`} data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_image">
     <picture>
       <source type="image/avif" srcset={`${cardImageSmallAvif} 480w, ${cardImageAvif} 720w`} sizes="(max-width: 620px) calc(100vw - 2.5rem), (max-width: 850px) calc(50vw - 2.5rem), 384px" />
       <source type="image/webp" srcset={`${cardImageSmallWebp} 480w, ${cardImageWebp} 720w`} sizes="(max-width: 620px) calc(100vw - 2.5rem), (max-width: 850px) calc(50vw - 2.5rem), 384px" />
@@ -33,32 +37,32 @@ const cardImageSmallWebp = cardImageSmall.replace(/\.jpg$/, ".webp");
     <span class="type">{typeLabel}</span>
   </a>
   <div class="card-body">
-    <div>
-      <p class="rental-label">{longTerm ? "Aluguel mensal de longa duração" : "Aluguel por temporada"}</p>
-      <h3><a href={`/properties/${data.slug}/`} data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_title">{data.title}</a></h3>
-      <p>{locationLabel}</p>{longTerm && data.monthlyRentBrl && <p class="monthly-card-price">{new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(data.monthlyRentBrl)} / mês</p>}
-    </div>
-    <ul aria-label="Detalhes do imóvel">
-      {data.metrics.guests != null && <li>{data.occupancyLabel ?? `${data.metrics.guests} hóspedes`}</li>}
-      {data.metrics.bedrooms != null && <li>{data.metrics.bedrooms} quartos</li>}
-      {data.metrics.baths != null && <li>{data.metrics.baths} banheiros</li>}
-    </ul>
+    {showPurpose && <p class="rental-label">{longTerm ? "Aluguel mensal de longa duração" : "Aluguel por temporada"}</p>}
+    <h3><a href={`/properties/${data.slug}/`} data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_title">{data.title}</a></h3>
+    {data.tagline && <p class="tagline">{data.tagline}</p>}
+    {data.location !== "Cumbuco" && <p>{locationLabel}</p>}
+    {longTerm && data.monthlyRentBrl && <p class="monthly-card-price">{new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(data.monthlyRentBrl)} / mês</p>}
+    {facts.length > 0 && <p class="card-facts">{facts.join(", ")}</p>}
+    <a class="card-action" data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_dates" href={`/properties/${data.slug}/${longTerm ? "" : "#availability"}`} aria-label={`${longTerm ? "Ver detalhes" : "Ver datas"}: ${data.title}`}>{longTerm ? "Ver detalhes" : "Ver datas"}</a>
   </div>
 </article>
 
 <style>
-  .card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); transition: transform 180ms ease, box-shadow 180ms ease; }
+  .card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); transition: transform 180ms ease, box-shadow 180ms ease; }
+  .card[hidden] { display: none; }
   .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
   .image-link { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--seafoam); }
   picture { display: block; width: 100%; height: 100%; }
   img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
   .card:hover img { transform: scale(1.035); }
-  .type { position: absolute; top: 0.9rem; left: 0.9rem; padding: 0.4rem 0.7rem; border-radius: 999px; background: rgb(255 253 248 / 92%); color: var(--ocean-deep); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
-  .card-body { padding: 1.25rem; }
-  h3 { min-height: 2.35em; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.15; text-wrap: balance; }
+  .type { position: absolute; top: 0.9rem; left: 0.9rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: rgb(255 253 248 / 94%); color: var(--ocean-deep); font-size: 0.85rem; font-weight: 700; }
+  .card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1.1rem 1.25rem 0.9rem; }
+  h3 { font-size: clamp(1.3rem, 1.8vw, 1.5rem); line-height: 1.15; text-wrap: balance; }
   h3 a { text-decoration: none; }
-  .card-body p { margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.84rem; }
-  ul { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; margin: 1rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.79rem; list-style: none; }
+  .card-body p { color: var(--ink-soft); font-size: 0.94rem; }
+  .card-body .rental-label { color: var(--ink-soft); font-size: 0.84rem; }
+  .card-body .tagline { color: var(--ocean); font-size: 1rem; font-weight: 700; }
+  .card-body .monthly-card-price { color: var(--ink); font-weight: 700; }
+  .card-action { display: inline-flex; min-height: 2.75rem; align-items: center; margin-top: auto; color: var(--coral); font-weight: 700; text-decoration: none; }
+  .card-action:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 </style>
-
-<style>.card-body .rental-label{margin:0 0 .5rem;color:var(--ocean);font-size:.78rem;font-weight:800}</style>

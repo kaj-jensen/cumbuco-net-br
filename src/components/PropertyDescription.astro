@@ -1,0 +1,61 @@
+---
+interface Props { property: any; stacked?: boolean; }
+const { property: p, stacked = false } = Astro.props;
+const longTerm = p.rentalPurpose === "long-term";
+const typeLabel = p.propertyType === "apartment" ? "Apartamento" : "Villa";
+const size = p.details["Property Size"]?.replace(/\s*m\s*2$/, " m²");
+// Long descriptions open with their first paragraphs; the rest stays on the page behind "Ler mais".
+const paragraphs = p.descriptionHtml.split(/(?<=<\/p>)/);
+// Homes with their own cost summary do not need the closing cost paragraphs in view.
+const leadCount = paragraphs.length > (p.costs ? 5 : 7) ? 3 : paragraphs.length;
+const descriptionLead = paragraphs.slice(0, leadCount).join("");
+const descriptionRest = paragraphs.slice(leadCount).join("").trim();
+---
+
+<div class:list={["detail-grid", { stacked }]}>
+  <article>
+    <h2>{longTerm ? "O imóvel" : "A estadia"}</h2>
+    <div class="prose" set:html={descriptionLead}></div>
+    {descriptionRest && (
+      <details class="read-more">
+        <summary><span class="more">Ler mais</span><span class="less">Mostrar menos</span></summary>
+        <div class="prose" set:html={descriptionRest}></div>
+      </details>
+    )}
+    {p.reference === "P001-004" && <p class="for-sale"><a href="https://fortalezaimoveis.com.br/imoveis/casa-cumbuco-piscina-582m2/">Esta casa também está à venda pela Fortaleza Imóveis.</a></p>}
+  </article>
+  <aside class="fact-box">
+    <h2>Informações</h2>
+    <dl>
+      <div><dt>Tipo</dt><dd>{typeLabel}</dd></div>
+      {p.metrics.bedrooms != null && <div><dt>Quartos</dt><dd>{p.metrics.bedrooms}</dd></div>}
+      {p.metrics.baths != null && <div><dt>Banheiros</dt><dd>{p.metrics.baths}</dd></div>}
+      <div><dt>{longTerm ? "Moradores" : "Hóspedes"}</dt><dd>{p.occupancyLabel ?? p.metrics.guests ?? "Consulte-nos"}</dd></div>
+      {p.details.Beds && <div><dt>Camas</dt><dd>{p.details.Beds}</dd></div>}
+      {size && <div><dt>Área</dt><dd>{size}</dd></div>}
+    </dl>
+    {["casa-jardim-das-palmeiras", "jardim-reale-cumbuco"].includes(p.slug) && p.coordinates && (
+      <p><a href={`https://www.google.com/maps?q=${p.coordinates.latitude},${p.coordinates.longitude}`} target="_blank" rel="noopener noreferrer">Ver localização no Google Maps</a></p>
+    )}
+  </aside>
+</div>
+
+<style>
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 0.8fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .detail-grid article > h2 { margin-bottom: 1.25rem; font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .read-more { margin-top: 1rem; }
+  .read-more summary { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--ocean); font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; list-style: none; }
+  .read-more summary::-webkit-details-marker { display: none; }
+  .read-more .less, .read-more[open] .more { display: none; }
+  .read-more[open] .less { display: inline; }
+  .for-sale { margin-top: 1.25rem; }
+  .fact-box { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+  .fact-box h2 { font-size: 1.5rem; }
+  .fact-box > p { margin-top: 1rem; }
+  dl { margin: 1rem 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.65rem; border-bottom: 1px solid var(--line); }
+  dt { color: var(--ink-soft); }
+  dd { margin: 0; font-weight: 700; text-align: right; }
+  .detail-grid.stacked { grid-template-columns: 1fr; gap: 2rem; }
+  @media (max-width: 780px) { .detail-grid { grid-template-columns: 1fr; } }
+</style>

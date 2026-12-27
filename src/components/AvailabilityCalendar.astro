@@ -9,6 +9,7 @@ const { property, slug, reservedDates } = Astro.props;
 ---
 
 <section
+  id="availability"
   class="availability"
   aria-labelledby="availability-heading"
   data-availability-calendar
@@ -16,21 +17,9 @@ const { property, slug, reservedDates } = Astro.props;
   data-imported-reserved-dates={JSON.stringify(reservedDates)}
 >
   <div class="availability-copy">
-    <p class="eyebrow">Calendário de disponibilidade</p>
-    <h2 id="availability-heading">Veja as datas livres de {property}.</h2>
-    <p class="calendar-intro">Escolha primeiro a chegada e depois a saída. Ao terminar, suas datas serão levadas automaticamente ao formulário de consulta.</p>
-    <ol class="calendar-steps" aria-label="Como consultar datas">
-      <li><span>1</span> Escolha a chegada</li>
-      <li><span>2</span> Escolha a saída</li>
-      <li><span>3</span> Envie a consulta</li>
-    </ol>
-    <div class="legend" aria-label="Legenda do calendário">
-      <span><i class="open"></i> Data livre</span>
-      <span><i class="blocked"></i> Data indisponível</span>
-      <span><i class="selected"></i> Data escolhida</span>
-    </div>
+    <h2 id="availability-heading">Escolha suas datas</h2>
+    <p>Escolha a chegada e depois a saída. As datas riscadas estão ocupadas.</p>
     <p class="calendar-selection" data-calendar-selection role="status" aria-live="polite">Comece escolhendo uma data livre para a chegada.</p>
-    <p class="calendar-status" data-calendar-status>O calendário orienta sua consulta. A reserva só é confirmada depois da nossa resposta.</p>
   </div>
 
   <div class="calendar-preview">
@@ -39,7 +28,7 @@ const { property, slug, reservedDates } = Astro.props;
       Ver calendário completo
       <span aria-hidden="true">→</span>
     </button>
-    <p class="calendar-horizon">Consulte e selecione datas até dois anos à frente.</p>
+    <p class="calendar-status" data-calendar-status>O calendário orienta sua consulta. A reserva só é confirmada depois da nossa resposta.</p>
   </div>
 
   <dialog class="calendar-dialog" data-calendar-dialog aria-labelledby="calendar-dialog-title">
@@ -60,6 +49,8 @@ const { property, slug, reservedDates } = Astro.props;
 </section>
 
 <script>
+  import { stayFromQuery } from "../lib/stay-dates";
+
   const calendar = document.querySelector<HTMLElement>('[data-availability-calendar]');
   if (calendar) {
     const slug = calendar.dataset.propertySlug;
@@ -87,6 +78,7 @@ const { property, slug, reservedDates } = Astro.props;
     let selectedDeparture = '';
     let blockedDates = new Set<string>();
     let dialogStart = new Date(firstVisibleMonth);
+    let previewStart = new Date(firstVisibleMonth);
     let importedDates: string[] = [];
     try {
       importedDates = JSON.parse(calendar.dataset.importedReservedDates || '[]');
@@ -181,7 +173,7 @@ const { property, slug, reservedDates } = Astro.props;
 
     const renderMonths = (dates: string[]) => {
       blockedDates = datesWithinHorizon(dates);
-      renderMonthRange(monthsContainer, firstVisibleMonth, monthCount());
+      renderMonthRange(monthsContainer, previewStart, monthCount());
       if (dialog?.open) renderDialogMonths();
     };
 
@@ -213,6 +205,15 @@ const { property, slug, reservedDates } = Astro.props;
       if (dialogSelection) dialogSelection.textContent = message;
     };
 
+    const announceStay = (keepScroll = false) => {
+      const nights = Math.round((Date.parse(selectedDeparture) - Date.parse(selectedArrival)) / 86400000);
+      setSelectionText(`${displayDate(selectedArrival)} a ${displayDate(selectedDeparture)}, ${nights} ${nights === 1 ? 'noite' : 'noites'}. Suas datas estão no formulário.`);
+      calendar.dispatchEvent(new CustomEvent('availability:dates-selected', {
+        bubbles: true,
+        detail: { slug, arrival: selectedArrival, departure: selectedDeparture, keepScroll },
+      }));
+    };
+
     const selectDate = (iso: string) => {
       if (!selectedArrival || selectedDeparture || iso <= selectedArrival) {
         selectedArrival = iso;
@@ -223,16 +224,28 @@ const { property, slug, reservedDates } = Astro.props;
         return;
       } else {
         selectedDeparture = iso;
-        setSelectionText(`${displayDate(selectedArrival)} a ${displayDate(selectedDeparture)} selecionado. Levando você ao formulário de consulta…`);
         const selectionSource = dialog?.open ? 'full_calendar' : 'calendar_preview';
         if (dialog?.open) dialog.close();
-        calendar.dispatchEvent(new CustomEvent('availability:dates-selected', {
-          bubbles: true,
-          detail: { slug, arrival: selectedArrival, departure: selectedDeparture },
-        }));
+        announceStay();
         (window as any).cumbucoTrack?.('dates_selected', slug || '', selectionSource);
       }
       updateSelectedDates();
+    };
+
+    // Dates chosen in the home search or the rentals filter arrive in the page address.
+    const applyRequestedStay = () => {
+      const stay = stayFromQuery(location.search);
+      if (!stay || selectedArrival) return;
+      previewStart = new Date(`${stay.arrival.slice(0, 7)}-01T00:00:00`);
+      renderMonthRange(monthsContainer, previewStart, monthCount());
+      if (!rangeIsAvailable(stay.arrival, stay.departure)) {
+        setSelectionText(`O período de ${displayDate(stay.arrival)} a ${displayDate(stay.departure)} não está livre. Escolha outras datas.`);
+        return;
+      }
+      selectedArrival = stay.arrival;
+      selectedDeparture = stay.departure;
+      updateSelectedDates();
+      announceStay(true);
     };
 
     openDialog?.addEventListener('click', () => {
@@ -257,7 +270,7 @@ const { property, slug, reservedDates } = Astro.props;
       renderDialogMonths();
     });
     window.matchMedia('(max-width: 620px)').addEventListener('change', () => {
-      renderMonthRange(monthsContainer, firstVisibleMonth, monthCount());
+      renderMonthRange(monthsContainer, previewStart, monthCount());
       if (dialog?.open) renderDialogMonths();
     });
 
@@ -281,31 +294,22 @@ const { property, slug, reservedDates } = Astro.props;
       })
       .catch(() => {
         // Imported dates remain visible until the secure Google Calendar feeds are configured.
-      });
+      })
+      .finally(applyRequestedStay);
   }
 </script>
 
 <style>
-  .availability { display: grid; grid-template-columns: minmax(15rem, 0.65fr) minmax(0, 1.35fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .availability-copy { position: sticky; top: 6rem; }
-  .availability-copy h2 { max-width: 12ch; }
-  .calendar-intro { max-width: 30rem; margin-top: 1.25rem; color: var(--ink-soft); }
-  .calendar-steps { display: grid; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-  .calendar-steps li { display: flex; align-items: center; gap: 0.65rem; color: var(--ink); font-size: 0.88rem; font-weight: 700; }
-  .calendar-steps span { display: grid; width: 1.65rem; height: 1.65rem; place-items: center; border-radius: 50%; background: var(--ocean-deep); color: white; font-size: 0.72rem; }
-  .legend { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-top: 1.5rem; color: var(--ink-soft); font-size: 0.82rem; }
-  .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .legend i { width: 0.8rem; height: 0.8rem; border-radius: 0.25rem; border: 1px solid var(--line); background: var(--paper); }
-  .legend i.blocked { border-color: var(--coral); background: color-mix(in srgb, var(--coral) 18%, white); }
-  .legend i.selected { border-color: var(--ocean); background: var(--ocean); }
-  .calendar-status { margin-top: 1rem; color: var(--ink-soft); font-size: 0.78rem; }
-  .calendar-selection { margin-top: 1.25rem; padding: 0.8rem 0.9rem; border-left: 0.25rem solid var(--coral); border-radius: 0 0.55rem 0.55rem 0; background: white; color: var(--ocean-deep); font-size: 0.88rem; font-weight: 800; }
+  .availability { display: grid; gap: 1.25rem; scroll-margin-top: 6rem; }
+  .availability-copy h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .availability-copy > p { margin-top: 0.5rem; color: var(--ink-soft); }
+  .availability .calendar-selection { color: var(--ocean-deep); font-weight: 700; }
+  .calendar-status { margin-top: 0.85rem; color: var(--ink-soft); font-size: 0.88rem; }
   .calendar-preview { min-width: 0; }
   .calendars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .calendar-expand { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--ocean); border-radius: 0.9rem; background: white; color: var(--ocean); font: inherit; font-weight: 800; cursor: pointer; }
   .calendar-expand:hover { background: var(--ocean); color: white; }
   .calendar-expand span { font-size: 1.2rem; }
-  .calendar-horizon { margin-top: 0.65rem; color: var(--ink-soft); font-size: 0.78rem; text-align: center; }
   .calendar-dialog { width: min(68rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 1.4rem; background: var(--paper); color: var(--ink); box-shadow: 0 2rem 5rem rgb(0 32 35 / 28%); }
   .calendar-dialog::backdrop { background: rgb(1 28 31 / 65%); backdrop-filter: blur(0.25rem); }
   .calendar-dialog__inner { padding: clamp(1.25rem, 4vw, 2.25rem); }
@@ -318,13 +322,13 @@ const { property, slug, reservedDates } = Astro.props;
   .calendar-nav button:disabled { opacity: 0.42; cursor: not-allowed; }
   .calendar-nav strong { font-size: 0.88rem; text-align: center; text-transform: capitalize; }
   .calendars--dialog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .calendar-selection--dialog { margin-top: 1rem; background: var(--seafoam); }
-  .availability :global(.month) { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+  .calendar-selection--dialog { margin-top: 1rem; }
+  .availability :global(.month) { padding: clamp(0.85rem, 1.5vw, 1.15rem); border: 1px solid var(--line); border-radius: var(--radius); background: white; }
   .availability :global(.month h3) { margin-bottom: 1rem; font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; letter-spacing: 0; }
   .availability :global(.weekdays), .availability :global(.days) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; }
-  .availability :global(.weekdays) { margin-bottom: 0.4rem; color: var(--ink-soft); font-size: 0.64rem; font-weight: 700; text-align: center; text-transform: uppercase; }
-  .availability :global(.day), .availability :global(.blank) { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; border-radius: 0.45rem; font-size: 0.78rem; }
-  .availability :global(.day) { border: 1px solid var(--line); background: var(--paper); color: inherit; font: inherit; }
+  .availability :global(.weekdays) { margin-bottom: 0.4rem; color: var(--ink-soft); font-size: 0.75rem; font-weight: 700; text-align: center; text-transform: uppercase; }
+  .availability :global(.day), .availability :global(.blank) { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; border-radius: 0.45rem; font-size: 0.95rem; }
+  .availability :global(.day) { border: 1px solid var(--line); background: var(--paper); color: inherit; font-family: inherit; }
   .availability :global(button.day) { cursor: pointer; transition: border-color 150ms ease, background 150ms ease, color 150ms ease, transform 150ms ease; }
   .availability :global(button.day:hover) { transform: translateY(-1px); border-color: var(--ocean); }
   .availability :global(button.day:focus-visible) { outline: 3px solid color-mix(in srgb, var(--coral) 35%, transparent); outline-offset: 1px; }
@@ -332,6 +336,5 @@ const { property, slug, reservedDates } = Astro.props;
   .availability :global(.day.selected) { border-color: var(--ocean); background: var(--ocean); color: white; font-weight: 800; }
   .availability :global(.day.blocked) { border-color: color-mix(in srgb, var(--coral) 55%, var(--line)); background: color-mix(in srgb, var(--coral) 18%, white); color: #843b2d; text-decoration: line-through; }
   .availability :global(.day.past) { border-color: transparent; background: transparent; color: #66706d; }
-  @media (max-width: 900px) { .availability { grid-template-columns: 1fr; } .availability-copy { position: static; } .availability-copy h2 { max-width: none; } }
   @media (max-width: 620px) { .calendars, .calendars--dialog { grid-template-columns: 1fr; } .availability :global(.month) { padding: 1rem; } .calendar-dialog { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); } .calendar-dialog__inner { padding: 1rem; } .calendar-dialog__header h2 { font-size: 2rem; } .calendar-nav { grid-template-columns: 1fr 1fr; } .calendar-nav strong { grid-column: 1/-1; grid-row: 1; } .calendar-nav button { grid-row: 2; } }
 </style>

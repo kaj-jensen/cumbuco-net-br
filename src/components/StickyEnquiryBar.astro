@@ -15,13 +15,13 @@ const { title, slug, whatsappUrl, detail, longTerm = false } = Astro.props;
 
 <script>
   const bar = document.querySelector<HTMLElement>('[data-sticky-enquiry]');
-  const headButton = document.querySelector('.title-row .button');
+  const head = document.querySelector('.property-head');
   const enquiry = document.getElementById('enquire');
   const footer = document.querySelector('body > footer, footer');
   if (bar && 'IntersectionObserver' in window) {
     const visible = new Map<Element, boolean>();
     const update = () => {
-      const headShown = headButton ? visible.get(headButton) ?? true : false;
+      const headShown = head ? visible.get(head) ?? true : false;
       const endReached = (enquiry && visible.get(enquiry)) || (footer && visible.get(footer));
       const show = !headShown && !endReached;
       bar.hidden = false;
@@ -32,7 +32,7 @@ const { title, slug, whatsappUrl, detail, longTerm = false } = Astro.props;
       entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
       update();
     });
-    [headButton, enquiry, footer].forEach((element) => element && observer.observe(element));
+    [head, enquiry, footer].forEach((element) => element && observer.observe(element));
   }
 </script>
 
