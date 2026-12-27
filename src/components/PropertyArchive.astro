@@ -2,8 +2,13 @@
 import PropertyCard from "./PropertyCard.astro";
 interface Props { properties: any[]; title: string; eyebrow?: string; description: string; showDestinationLink?: boolean; }
 const { properties, title, eyebrow = "Aluguéis em Cumbuco", description, showDestinationLink = false } = Astro.props;
-const mixedTypes = new Set(properties.map(({ data }) => data.propertyType === "apartment" ? "apartment" : "villa")).size > 1;
-const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).size > 1;
+const typeOf = ({ data }: any) => data.propertyType === "apartment" ? "apartment" : "villa";
+const typeOptions = [["", "Todos"], ["villa", "Villas"], ["apartment", "Apartamentos"]].map(([value, label]) => ({
+  value,
+  label,
+  count: properties.filter((property) => !value || typeOf(property) === value).length,
+}));
+const mixedTypes = typeOptions.every(({ count }) => count > 0);
 ---
 
 <section class="page-hero page-hero--archive">
@@ -11,95 +16,35 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
 </section>
 <section class="section section--archive">
   <div class="shell">
-    <form class="filters" data-rental-filters aria-label="Filtrar imóveis">
-      <label>
-        <span>Hóspedes</span>
-        <select name="guests"><option value="">Todos</option>{[2, 4, 6, 8, 10, 14, 20].map((count) => <option value={count}>{count} hóspedes</option>)}</select>
-      </label>
-      <label>
-        <span>Quartos</span>
-        <select name="bedrooms"><option value="">Todos</option>{[2, 3, 4, 5, 6].map((count) => <option value={count}>{count} ou mais</option>)}</select>
-      </label>
-      {mixedTypes && (
-        <label>
-          <span>Tipo</span>
-          <select name="type"><option value="">Todos</option><option value="villa">Villas</option><option value="apartment">Apartamentos</option></select>
-        </label>
-      )}
-      {mixedStays && (
-        <label>
-          <span>Período</span>
-          <select name="stay"><option value="">Todos</option><option value="holiday">Temporada</option><option value="long-term">Mensal</option></select>
-        </label>
-      )}
-    </form>
+    {mixedTypes && (
+      <div class="type-filter" role="group" aria-label="Filtrar por tipo de imóvel" data-type-filter>
+        {typeOptions.map(({ value, label, count }) => <button type="button" value={value} aria-pressed={value === "" ? "true" : "false"}>{label} <span>{count}</span></button>)}
+      </div>
+    )}
     <div class="archive-head">
-      <p data-result-count data-total={properties.length} aria-live="polite">{properties.length} {properties.length === 1 ? "imóvel" : "imóveis"} · Cumbuco e regiões próximas do litoral</p>
-      <button type="button" class="clear-filters" data-clear-filters hidden>Limpar filtros</button>
+      <p>{!mixedTypes && `${properties.length} ${properties.length === 1 ? "imóvel" : "imóveis"} · `}Cumbuco e regiões próximas do litoral</p>
       {showDestinationLink && <a href="/city/cumbuco/">Conheça Cumbuco: praias, temporada de vento e dicas locais →</a>}
     </div>
     <div class="property-grid" data-rental-results>{properties.map((property) => <PropertyCard property={property} />)}</div>
-    <p class="no-results" data-no-results hidden>Nenhum destes imóveis atende a essa busca. <a href="/contact-cumbuco-rentals/">Conte o tamanho do grupo e as datas</a> e sugerimos uma opção.</p>
   </div>
 </section>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>("[data-rental-filters]");
-  if (form) {
-    const names = ["guests", "bedrooms", "type", "stay"];
-    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
-    const cards = [...document.querySelectorAll<HTMLElement>("[data-rental-results] .card")];
-    const count = document.querySelector<HTMLElement>("[data-result-count]");
-    const clear = document.querySelector<HTMLButtonElement>("[data-clear-filters]");
-    const none = document.querySelector<HTMLElement>("[data-no-results]");
-    const allText = count?.textContent || "";
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-type-filter] button")];
+  const cards = document.querySelectorAll<HTMLElement>("[data-rental-results] .card");
 
-    const params = new URLSearchParams(location.search);
-    for (const name of names) {
-      const control = field(name);
-      if (control && params.has(name)) control.value = params.get(name) || "";
-    }
+  const showType = (type: string) => {
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.value === type)));
+    cards.forEach((card) => { card.hidden = Boolean(type) && card.dataset.type !== type; });
+  };
 
-    const apply = () => {
-      const value = (name: string) => field(name)?.value || "";
-      const monthly = value("stay") === "long-term";
-      const guests = monthly ? 0 : Number(value("guests"));
-      const guestField = field("guests");
-      if (guestField) guestField.disabled = monthly;
-      let shown = 0;
-      for (const card of cards) {
-        const data = card.dataset;
-        const fits = (!guests || Number(data.guests || 0) >= guests)
-          && Number(data.bedrooms || 0) >= Number(value("bedrooms"))
-          && (!value("type") || data.type === value("type"))
-          && (!value("stay") || data.rentalPurpose === value("stay"));
-        card.hidden = !fits;
-        if (fits) shown += 1;
-      }
-
-      const query = new URLSearchParams();
-      for (const name of names) if (value(name)) query.set(name, value(name));
-      const search = query.toString();
-      history.replaceState(null, "", search ? `?${search}` : location.pathname);
-
-      if (count) {
-        count.textContent = search
-          ? `${shown} de ${count.dataset.total} imóveis para sua busca.`
-          : allText;
-      }
-      if (clear) clear.hidden = !search;
-      if (none) none.hidden = shown > 0;
-    };
-
-    form.addEventListener("change", apply);
-    form.addEventListener("submit", (event) => { event.preventDefault(); apply(); });
-    clear?.addEventListener("click", () => {
-      names.forEach((name) => { const control = field(name); if (control) control.value = ""; });
-      apply();
-      field("guests")?.focus();
-    });
-    if (names.some((name) => field(name)?.value)) apply();
-  }
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    showType(button.value);
+    // Keeps the choice when a visitor returns from a home with the back button.
+    history.replaceState(null, "", button.value ? `?type=${button.value}` : location.pathname);
+  }));
+  const requested = new URLSearchParams(location.search).get("type");
+  if (requested && buttons.some((button) => button.value === requested)) showType(requested);
 </script>
 
 <style>
@@ -107,15 +52,11 @@ const mixedStays = new Set(properties.map(({ data }) => data.rentalPurpose)).siz
   .page-hero--archive h1 { max-width: 20ch; font-size: clamp(2.4rem, 4.5vw, 4rem); }
   .page-hero--archive .lede { margin-top: 0.9rem; }
   .section--archive { padding-top: 1.75rem; }
-  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.9rem; padding: 1.15rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
-  .filters label { display: grid; gap: 0.3rem; min-width: 0; font-size: 0.84rem; font-weight: 700; }
-  .filters select { width: 100%; min-width: 0; min-height: 2.9rem; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 400; }
-  .filters select:disabled { opacity: 0.5; }
+  .type-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .type-filter button { min-height: 2.75rem; padding-inline: 1.15rem; border: 1px solid var(--ocean); border-radius: 999px; background: transparent; color: var(--ocean); font: inherit; font-weight: 700; cursor: pointer; }
+  .type-filter button:hover { background: var(--seafoam); }
+  .type-filter button[aria-pressed="true"] { background: var(--ocean); color: white; }
+  .type-filter span { font-weight: 400; }
   .archive-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; margin-block: 1.25rem 1.5rem; color: var(--ink-soft); font-size: 0.95rem; }
   .archive-head a { color: var(--ocean); font-weight: 700; text-underline-offset: 0.2em; }
-  .clear-filters { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ocean); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-  .clear-filters[hidden] { display: none; }
-  .no-results { max-width: 40rem; font-size: 1.1rem; }
-  .no-results a { color: var(--ocean); font-weight: 700; }
-  @media (max-width: 620px) { .filters { grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.9rem; } }
 </style>
