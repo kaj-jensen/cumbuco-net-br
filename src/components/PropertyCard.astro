@@ -20,7 +20,7 @@ const cardImageWebp = cardImage.replace(/\.jpg$/, ".webp");
 const cardImageSmallWebp = cardImageSmall.replace(/\.jpg$/, ".webp");
 ---
 
-<article class="card" data-rental-purpose={data.rentalPurpose} data-type={data.propertyType === "apartment" ? "apartment" : "villa"} data-guests={data.metrics.guests} data-bedrooms={data.metrics.bedrooms}>
+<article class="card" data-rental-purpose={data.rentalPurpose} data-type={data.propertyType === "apartment" ? "apartment" : "villa"}>
   <a class="image-link" href={`/properties/${data.slug}/`} aria-label={`Ver ${data.title}`} data-track="property_open" data-track-property={data.slug} data-track-source="listing_card_image">
     <picture>
       <source type="image/avif" srcset={`${cardImageSmallAvif} 480w, ${cardImageAvif} 720w`} sizes="(max-width: 620px) calc(100vw - 2.5rem), (max-width: 850px) calc(50vw - 2.5rem), 384px" />

@@ -2,7 +2,6 @@
 import { getPublishedProperties } from "../lib/published-properties";
 import { getCollection } from "astro:content";
 import PropertyCard from "../components/PropertyCard.astro";
-import HomeSearch from "../components/HomeSearch.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { brazilianPropertySlugs, homepageFeaturedSlugs, propertyDisplayOrder, site } from "../config/site";
 
@@ -50,7 +49,7 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
     <div class="shell hero-content">
       <h1>Encontre seu lugar em Cumbuco.</h1>
       <p class="hero-lede">Villas e apartamentos perto do mar, a 30 km de Fortaleza.</p>
-      <HomeSearch />
+      <a class="button button--sun" href="/properties/">Ver todos os imóveis</a>
     </div>
   </section>
 
@@ -144,7 +143,7 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
   .hero-picture { display: block; }
   .hero-image { width: 100%; height: 100%; object-fit: cover; object-position: center 78%; }
   .hero-shade { background: linear-gradient(90deg, rgb(6 55 62 / 78%), rgb(6 55 62 / 20%) 80%); }
-  .hero-content { position: relative; padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3.5rem); }
+  .hero-content { position: relative; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
   .hero h1 { max-width: 17ch; font-size: clamp(2.6rem, 6vw, 4.75rem); }
   .hero-lede { max-width: 40rem; margin-block: 1.1rem 2.1rem; font-size: clamp(1.08rem, 1.6vw, 1.2rem); }
   .homes-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.75rem; }

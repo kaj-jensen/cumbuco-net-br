@@ -110,25 +110,25 @@ test('paged calendar and sticky enquiry bar', async ({page,isMobile}) => {
  await expect(bar).not.toHaveClass(/is-visible/);
 });
 
-test('home search filters rentals by guests and home type',async({page})=>{
+test('home links to all rentals, which filter by villas or apartments',async({page})=>{
  await page.goto('/');
- const search=page.locator('[data-home-search]');
- await expect(search.locator('input[type=date]')).toHaveCount(0);
- await search.locator('[name=guests]').selectOption('20');
- await search.locator('[name=type]').selectOption('villa');
- await search.getByRole('button',{name:'Ver imóveis'}).click();
- await expect(page).toHaveURL(/\/properties\/\?/);
- const visible=page.locator('[data-rental-results] .card:visible');
- await expect(visible).toHaveCount(1);
- await expect(page.locator('[data-result-count]')).toContainText('1 de ');
- await page.locator('[data-rental-filters] [name=guests]').selectOption('8');
- expect(await visible.count()).toBeGreaterThan(1);
- await expect(page.locator('[data-rental-filters] input[type=date]')).toHaveCount(0);
- await expect(page.locator('[data-rental-filters] [name=type]')).toHaveValue('villa');
- await page.goto('/properties/?guests=20&type=apartment');
- await expect(page.locator('[data-no-results]')).toBeVisible();
- await page.locator('[data-clear-filters]').click();
- await expect(page.locator('[data-rental-results] .card[hidden]')).toHaveCount(0);
+ await expect(page.locator('.hero form')).toHaveCount(0);
+ await page.locator('.hero').getByRole('link',{name:'Ver todos os imóveis'}).click();
+ await expect(page).toHaveURL(/\/properties\/$/);
+ const cards=page.locator('[data-rental-results] .card');
+ const filter=name=>page.locator('[data-type-filter]').getByRole('button',{name});
+ const total=await cards.count();
+ await filter('Apartamentos').click();
+ await expect(page.locator('[data-rental-results] .card[data-type=villa]:visible')).toHaveCount(0);
+ const apartments=await page.locator('[data-rental-results] .card:visible').count();
+ expect(apartments).toBeGreaterThan(0);expect(apartments).toBeLessThan(total);
+ await page.reload();
+ await expect(filter('Apartamentos')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('[data-rental-results] .card:visible')).toHaveCount(apartments);
+ await filter('Todos').click();
+ await expect(page.locator('[data-rental-results] .card:visible')).toHaveCount(total);
+ await page.goto('/listings/villa/');
+ await expect(page.locator('[data-type-filter]')).toHaveCount(0);
 });
 
 test('choosing calendar dates fills the enquiry form',async({page})=>{
