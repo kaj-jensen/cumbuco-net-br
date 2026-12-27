@@ -92,6 +92,7 @@ jobs:
         id: release
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
+          EMAIL_FORWARD_TO: ${{ secrets.EMAIL_FORWARD_TO }}
           CLOUDFLARE_ACCOUNT_ID: d29f48cc069d51d0787fc306533039e1
           PR_NUMBER: ${{ github.event.pull_request.number }}
           RELEASE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}

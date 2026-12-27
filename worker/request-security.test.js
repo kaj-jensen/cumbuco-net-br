@@ -25,7 +25,7 @@ test('rejects scalar JSON before any email side effects', async()=>{
  const host='www.cumbuco.net.br';
  for(const body of ['null','[]','1']){
   let sent=false;
-  const env={ENQUIRY_RATE_LIMIT:{limit:async()=>({success:true})},EMAIL:{send:async()=>{sent=true}},ENQUIRY_TO:'test@example.invalid',TURNSTILE_SECRET_KEY:'test-only'};
+  const env={ENQUIRY_RATE_LIMIT:{limit:async()=>({success:true})},EMAIL:{send:async()=>{sent=true}},ENQUIRY_TO:'test@example.invalid',EMAIL_FORWARD_TO:'test@example.invalid',TURNSTILE_SECRET_KEY:'test-only'};
   const response=await worker.fetch(new Request('https://'+host+'/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body}),env,{});
   assert.equal(response.status,400);assert.equal(sent,false);
  }

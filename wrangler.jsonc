@@ -26,13 +26,14 @@
   "vars": {
     "ENQUIRY_MODE": "email-and-whatsapp"
   },
+  "secrets": {
+    "required": [
+      "EMAIL_FORWARD_TO"
+    ]
+  },
   "send_email": [
     {
       "name": "EMAIL",
-      "allowed_destination_addresses": [
-        "anaceres.teixeira@gmail.com",
-        "kaj.jensen@outlook.com"
-      ],
       "allowed_sender_addresses": [
         "enquiries@cumbuco.net.br",
         "reports@cumbuco.net.br"
