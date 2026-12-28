@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SalePropertyCard from "./SalePropertyCard.astro";
+import { readSalesSnapshot } from "../lib/sales-snapshot.mjs";
+import { salesGroups, SALES_LANDING } from "../lib/sales-feed.mjs";
+interface Props { category?: "all"|"houses"|"apartments"|"developments" }
+const {category="all"}=Astro.props;
+const pages={
+  all:{path:"/imoveis-a-venda/",title:"Imóveis à Venda no Cumbuco, Ceará | Casas e Apartamentos",h1:"Imóveis à venda no Cumbuco",desc:"Compare casas, apartamentos e lançamentos à venda no Cumbuco. Conheça as opções e consulte a Fortaleza Imóveis para preços, disponibilidade e visitas.",intro:"Do centro da vila às dunas e à Lagoa do Banana, encontre imóveis para morar, passar temporadas ou investir. Compare as opções publicadas pela Fortaleza Imóveis e conheça o contexto de cada região antes de decidir.",advice:"Compare a distância real até a praia, os serviços do entorno e o custo mensal de manter cada imóvel. Uma casa na região da lagoa oferece uma rotina diferente da de um apartamento à beira-mar."},
+  houses:{path:"/casas-a-venda/",title:"Casas de Praia à Venda no Cumbuco | Ceará",h1:"Casas à venda no Cumbuco",desc:"Compare casas de praia e casas residenciais à venda no Cumbuco, incluindo opções com piscina e imóveis perto das dunas. Consulte a equipe imobiliária local.",intro:"Está procurando uma casa de praia para comprar? Explore casas anunciadas na região do Cumbuco, desde residências com áreas externas até imóveis mais afastados do litoral. Confira a localização de cada anúncio: nem toda casa no Cumbuco fica de frente para o mar.",advice:"Em uma visita, observe a exposição ao vento e à maresia, privacidade, drenagem, acesso em dias de chuva e despesas de manutenção de piscina e jardim. Confirme área do terreno, construção e documentação com profissionais habilitados."},
+  apartments:{path:"/apartamentos-a-venda/",title:"Apartamentos à Venda no Cumbuco, Ceará",h1:"Apartamentos à venda no Cumbuco",desc:"Conheça apartamentos à venda no Cumbuco e compare área, quartos, condomínio e localização. Consulte disponibilidade, condições e visitas com a Fortaleza Imóveis.",intro:"Compare apartamentos para moradia, segunda residência ou uso em férias. Empreendimentos próximos ao mar e condomínios mais afastados oferecem experiências diferentes; confronte o anúncio, a posição da unidade e o acesso à praia.",advice:"Peça a taxa de condomínio atual, as regras de uso e locação, a posição da unidade, a ventilação, o número de vagas e as previsões de manutenção. Confirme o que está incluído na venda, especialmente em unidades anunciadas mobiliadas."},
+  developments:{path:"/lancamentos/",title:"Lançamentos Imobiliários no Cumbuco, Ceará",h1:"Lançamentos imobiliários no Cumbuco",desc:"Explore empreendimentos imobiliários divulgados no Cumbuco e consulte a Fortaleza Imóveis sobre plantas, unidades, prazos e condições de aquisição.",intro:"Conheça os lançamentos imobiliários atualmente divulgados pela Fortaleza Imóveis. A disponibilidade de unidades, configurações e condições pode mudar durante a comercialização; consulte a página do empreendimento e a equipe antes de decidir.",advice:"Compare plantas e unidades efetivamente disponíveis, cronograma, memorial descritivo, custos futuros e condições de pagamento. Solicite documentação atual e orientação profissional independente antes de assumir um compromisso."}
+};
+const p=pages[category];
+const snapshot=readSalesSnapshot();
+const groups=salesGroups(snapshot.properties);
+const sections=category==="all"?[
+  {key:"houses",label:"Casas à venda",list:groups.houses,href:pages.houses.path},
+  {key:"apartments",label:"Apartamentos à venda",list:groups.apartments,href:pages.apartments.path},
+  {key:"developments",label:"Lançamentos",list:groups.developments,href:pages.developments.path},
+  {key:"other",label:"Outros imóveis à venda",list:groups.other,href:null}
+].filter(section=>section.key!=="other"||section.list.length):[{key:category,label:category==="houses"?"Casas disponíveis":category==="apartments"?"Apartamentos disponíveis":"Empreendimentos",list:groups[category],href:null}];
+const shown=sections.flatMap(section=>category==="all"&&section.href?section.list.slice(0,3):section.list);
+const absolute=(path:string)=>new URL(path,"https://www.cumbuco.net.br").href;
+const structuredData=[
+  {"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Início",item:absolute("/")},...(category==="all"?[]:[{"@type":"ListItem",position:2,name:"Imóveis à venda",item:absolute(pages.all.path)}]),{"@type":"ListItem",position:category==="all"?2:3,name:p.h1,item:absolute(p.path)}]},
+  ...(shown.length?[{"@type":"ItemList",numberOfItems:shown.length,itemListElement:shown.map((card,index)=>({"@type":"ListItem",position:index+1,name:card.title,url:card.url}))}]:[])
+];
+---
+<BaseLayout title={p.title} description={p.desc} canonical={p.path} pageType="CollectionPage" structuredData={structuredData}>
+  <section class="sales-hero section">
+    <div class="shell">
+      <nav class="sales-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a> / {category!=="all"&&<><a href="/imoveis-a-venda/">Imóveis à venda</a> / </>}<span>{category==="all"?"Comprar":p.h1}</span></nav>
+      <p class="eyebrow">Cumbuco, Caucaia · Ceará</p>
+      <h1>{p.h1}</h1>
+      <p class="sales-intro">{p.intro}</p>
+      <nav class="sales-nav" aria-label="Tipos de imóveis à venda">
+        {Object.entries(pages).map(([key,item])=><a href={item.path} aria-current={key===category?"page":undefined}>{key==="all"?"Todos os imóveis":key==="houses"?"Casas":key==="apartments"?"Apartamentos":"Lançamentos"}</a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="section section--sand" aria-label="Seleção de imóveis">
+    <div class="shell">
+      <div class="source-note"><p><strong>Seleção da Fortaleza Imóveis</strong> · Atendimento imobiliário local. Consulte o anúncio original para confirmar valores e disponibilidade.</p><a href={SALES_LANDING}>Consultar seleção atual →</a></div>
+      {!snapshot.available ? <div class="sales-empty"><h2>Consulte a seleção atual</h2><p>Não foi possível atualizar os anúncios nesta página. A lista atualizada está na Fortaleza Imóveis.</p><a class="button" href={SALES_LANDING}>Ver imóveis no Cumbuco</a></div> : sections.map(section=><div class="sales-group" id={section.key}>
+        <div class="sales-heading"><h2>{section.label}</h2>{section.href&&<a href={section.href}>Ver todos ({section.list.length}) →</a>}</div>
+        {section.list.length ? <div class="sales-grid">{(category==="all"&&section.href?section.list.slice(0,3):section.list).map(property=><SalePropertyCard property={property}/>)}</div> : <p>Nenhum anúncio nesta categoria foi divulgado no momento. Consulte a agência sobre novas opções.</p>}
+      </div>)}
+      <p class="source-date">Valores e condições sujeitos à confirmação pelo atendimento imobiliário.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell purchase-advice">
+      <div><h2>O que observar antes de comprar</h2><p>{p.advice}</p><a href="/morar-no-cumbuco/">Leia o guia de vida e moradia no Cumbuco →</a></div>
+      <div><h2>Fale com Ana sobre sua busca</h2><p>Informe seu orçamento, tipo de imóvel, uso pretendido e região de preferência. A Fortaleza Imóveis cuida dos detalhes, visitas e negociações.</p><a class="button" href="https://fortalezaimoveis.com.br/contato/">Falar com a Fortaleza Imóveis</a></div>
+    </div>
+  </section>
+  <section class="section rental-cross"><div class="shell"><h2>Ainda prefere conhecer Cumbuco antes de comprar?</h2><p>Experimente a região durante uma estadia, veja os serviços e conheça o ritmo do lugar.</p><a class="button button--ghost" href="/properties/">Ver opções de aluguel</a></div></section>
+</BaseLayout>
+<style>
+.sales-hero{background:linear-gradient(135deg,var(--seafoam),var(--paper))}.sales-breadcrumb{font-size:.82rem;color:var(--ink-soft);margin-bottom:2rem}.sales-breadcrumb a{color:var(--ocean)}.sales-hero h1{font-size:clamp(2.45rem,6vw,4.6rem);max-width:22ch}.sales-intro{max-width:67ch;font-size:1.12rem;margin:1.1rem 0 1.6rem;color:var(--ink-soft)}.sales-nav{display:flex;gap:.5rem;flex-wrap:wrap}.sales-nav a{display:inline-flex;align-items:center;padding:.6rem 1rem;min-height:44px;border:1px solid var(--ocean);border-radius:999px;color:var(--ocean);font-weight:700;text-decoration:none}.sales-nav a[aria-current=page]{background:var(--ocean-deep);color:white}.source-note{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.7rem 2rem;border-block:1px solid var(--line);padding:1rem 0;color:var(--ink-soft);margin-bottom:2rem}.source-note p{max-width:65ch}.source-note a,.sales-heading a,.purchase-advice a:not(.button){color:var(--ocean);font-weight:700;text-underline-offset:.2em}.sales-group+.sales-group{margin-top:3rem}.sales-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}.sales-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}.sales-empty{max-width:44rem;display:grid;gap:1rem;justify-items:start}.source-date{margin-top:1.5rem;color:var(--ink-soft);font-size:.82rem}.purchase-advice{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}.purchase-advice p,.rental-cross p{color:var(--ink-soft);margin:1rem 0}.rental-cross{background:var(--seafoam)}@media(max-width:850px){.sales-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.sales-grid,.purchase-advice{grid-template-columns:1fr}}
+</style>

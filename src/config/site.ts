@@ -7,7 +7,7 @@ export const site = {
   email: "info@cumbuco.net.br",
   whatsapp: "https://wa.me/5585988139402",
   description:
-    "Villas e apartamentos para aluguel por temporada, com um guia local de Cumbuco, Ceará.",
+    "Portal de Cumbuco, Ceará: turismo, hospedagem, aluguel por temporada, moradia e imóveis à venda.",
   locale: "pt-BR",
   primaryNavigation: [
     {
@@ -32,6 +32,17 @@ export const site = {
         { label: "Kitesurf", href: "/city/cumbuco/kiteboarding/" },
         { label: "Planeje sua viagem", href: "/city/cumbuco/travel-information/" },
         { label: "Guia local", href: "/city/cumbuco/local-businesses/" },
+      ],
+    },
+    {
+      label: "Morar e comprar",
+      href: "/morar-no-cumbuco/",
+      children: [
+        { label: "Morar no Cumbuco", href: "/morar-no-cumbuco/" },
+        { label: "Imóveis à venda", href: "/imoveis-a-venda/" },
+        { label: "Casas à venda", href: "/casas-a-venda/" },
+        { label: "Apartamentos à venda", href: "/apartamentos-a-venda/" },
+        { label: "Lançamentos", href: "/lancamentos/" },
       ],
     },
     { label: "Anuncie seu imóvel", href: "/list-your-property/" },

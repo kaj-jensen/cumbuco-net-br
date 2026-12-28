@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PropertyCard from "../components/PropertyCard.astro";
+import {getPublishedProperties} from "../lib/published-properties";
+const monthly=(await getPublishedProperties()).filter(p=>p.data.rentalPurpose==="long-term"&&p.data.location==="Cumbuco");
+const title="Morar no Cumbuco: Guia de Vida, Moradia e Imóveis";
+const description="Conheça como é morar no Cumbuco, da escolha da região à rotina de serviços e deslocamentos. Explore aluguel mensal e imóveis à venda com orientação local.";
+const items=[
+{title:"Centro e vila",text:"Para quem valoriza fazer parte da rotina a pé, vale comparar acesso a mercados, restaurantes e serviços básicos a partir do endereço real. Observe movimento, barulho e estacionamento durante a semana e nos períodos turísticos."},
+{title:"Beira-mar e condomínios",text:"Uma localização junto à praia pode facilitar o lazer e os esportes. Avalie vento, maresia, acesso de pedestres, regras do condomínio, segurança e manutenção antes de escolher a unidade."},
+{title:"Dunas e Lagoa do Banana",text:"As regiões mais afastadas pedem atenção ao trajeto cotidiano, às condições da rua, ao abastecimento e à infraestrutura realmente disponível no imóvel. Compare a experiência de morar perto da lagoa com a de morar na praia."}
+];
+const practical=[
+{title:"Transporte e rotina",text:"Cumbuco pertence ao município de Caucaia. Faça o trajeto ao trabalho ou à escola no horário em que pretende usá-lo. Confira opções reais de transporte, estacionamento, entrega e acesso a Fortaleza."},
+{title:"Saúde, escolas e serviços",text:"Confirme diretamente com os estabelecimentos horários, vagas e serviços de saúde e educação necessários à família. Inclua o tempo de deslocamento na escolha da região e não apenas a distância no mapa."},
+{title:"Internet e infraestrutura",text:"Consulte cobertura e instalação no endereço específico. Em visitas, verifique ventilação, abastecimento de água, drenagem, manutenção elétrica e sinal de telefonia."},
+{title:"Custos de moradia",text:"Compare aluguel ou parcela de compra, condomínio quando aplicável, IPTU, energia, internet e manutenção. Solicite valores atuais em vez de presumir que as condições de uma estadia turística se aplicam à moradia."}
+];
+const structuredData=[{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Início",item:"https://www.cumbuco.net.br/"},{"@type":"ListItem",position:2,name:"Morar no Cumbuco",item:"https://www.cumbuco.net.br/morar-no-cumbuco/"}]}];
+---
+<BaseLayout title={title} description={description} canonical="/morar-no-cumbuco/" structuredData={structuredData}>
+  <section class="section living-hero"><div class="shell living-intro">
+    <div><p class="eyebrow">Vida no litoral do Ceará</p><h1>Como é morar no Cumbuco?</h1><p>Conheça o lugar para além das férias. Compare a proximidade da praia, as áreas residenciais, a rotina de serviços e as opções de moradia antes de decidir se Cumbuco é a base certa para você.</p><a class="button" href="/imoveis-a-venda/">Explorar imóveis à venda</a></div>
+    <picture><source type="image/avif" srcset="/images/content/cumbuco/sunny-beach-720.avif"/><img src="/images/content/cumbuco/sunny-beach-720.jpg" alt="Praia de Cumbuco em um dia claro" width="720" height="540" loading="lazy" decoding="async"/></picture>
+  </div></section>
+  <section class="section"><div class="shell"><h2>Escolha a região pela sua rotina</h2><div class="living-grid">{items.map(i=><article><h3>{i.title}</h3><p>{i.text}</p></article>)}</div><p class="guide-link"><a href="/city/cumbuco/where-to-stay/">Compare as áreas no guia de Cumbuco →</a></p></div></section>
+  <section class="section section--sand"><div class="shell"><h2>O dia a dia de quem mora no Cumbuco</h2><div class="living-grid practical">{practical.map(i=><article><h3>{i.title}</h3><p>{i.text}</p></article>)}</div><p class="guide-link"><a href="/city/cumbuco/travel-information/">Informações de transporte e chegada</a> · <a href="/city/cumbuco/local-businesses/">Guia de serviços locais</a></p></div></section>
+  <section class="section"><div class="shell"><h2>Alugar por mês no Cumbuco</h2><p>Se quiser experimentar a região antes de comprar ou procura moradia de longa duração, compare os anúncios de aluguel mensal. São contratos diferentes de uma estadia por temporada; confirme prazo, valores e itens incluídos.</p>{monthly.length>0&&<div class="property-grid monthly-grid">{monthly.map(property=><PropertyCard property={property}/>)}</div>}<p class="guide-link"><a href="/properties/">Consultar todas as opções de aluguel →</a></p></div></section>
+  <section class="section living-cta"><div class="shell living-intro"><div><h2>Comprar uma casa ou apartamento</h2><p>Veja os imóveis e lançamentos divulgados pela Fortaleza Imóveis. Para uma busca direcionada, informe orçamento, localização e necessidades à equipe responsável por vendas e visitas.</p><a class="button" href="/imoveis-a-venda/">Ver imóveis à venda no Cumbuco</a></div><div><h3>Comece pelo que importa</h3><p>Experimente a rotina, compare imóveis e confirme documentação, custos e condições com profissionais habilitados antes de comprar.</p><a href="https://fortalezaimoveis.com.br/contato/">Falar com a Fortaleza Imóveis →</a></div></div></section>
+</BaseLayout>
+<style>
+.living-hero{background:var(--seafoam)}.living-intro{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem)}.living-intro h1{font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.05}.living-intro p{margin:1rem 0;color:var(--ink-soft);max-width:62ch}.living-intro picture,.living-intro img{display:block;width:100%;height:auto}.living-intro img{aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}.living-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.living-grid article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}.living-grid article h3{font-size:1.4rem}.living-grid article p{color:var(--ink-soft);margin:.65rem 0 0}.practical{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-link{margin-top:1rem}.guide-link a,.living-cta a:not(.button){color:var(--ocean);font-weight:700;text-underline-offset:.2em}.monthly-grid{margin-top:1.4rem}.living-cta{background:var(--seafoam)}@media(max-width:800px){.living-intro,.living-grid{grid-template-columns:1fr}}
+</style>

@@ -6,5 +6,6 @@ export function alternatePath(path: string): string | null {
  return sharedPaths.has(path) ? path : null;
 }
 export function alternateLanguageUrl(path: string): string {
- return new URL(alternatePath(path) ?? "/properties/", "https://www.cumbuco.net").toString();
+ const purchasePaths = new Set(["/morar-no-cumbuco/","/imoveis-a-venda/","/casas-a-venda/","/apartamentos-a-venda/","/lancamentos/"]);
+ return new URL(alternatePath(path) ?? (purchasePaths.has(path) ? "/" : "/properties/"), "https://www.cumbuco.net").toString();
 }

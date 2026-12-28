@@ -9,7 +9,9 @@
   "paths": [
     "/",
     "/properties/",
-    "/contact-cumbuco-rentals/"
+    "/contact-cumbuco-rentals/",
+    "/imoveis-a-venda/",
+    "/morar-no-cumbuco/"
   ],
   "private": false
 }

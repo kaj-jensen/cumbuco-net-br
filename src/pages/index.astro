@@ -84,6 +84,15 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
     </div>
   </section>
 
+  <section class="section discover-living">
+    <div class="shell">
+      <div class="discover-heading"><h2>Mais do que uma estadia</h2><p>Conheça Cumbuco como lugar para viver e investir.</p></div>
+      <div class="discover-grid">
+        <a href="/morar-no-cumbuco/"><strong>Morar no Cumbuco</strong><span>Regiões, serviços e rotina no litoral.</span><span class="discover-link">Conheça o guia →</span></a>
+        <a href="/imoveis-a-venda/"><strong>Imóveis à venda</strong><span>Casas, apartamentos e lançamentos da Fortaleza Imóveis.</span><span class="discover-link">Explore as opções →</span></a>
+      </div>
+    </div>
+  </section>
   <section class="section guide">
     <div class="shell guide-grid">
       <figure>
@@ -163,6 +172,15 @@ const heroLargeWebp = "/images/content/cumbuco/sunny-kitesurfing-1440.webp";
   figure { margin: 0; }
   .review figure { margin-top: 1.25rem; }
   blockquote { margin: 0 0 0.5rem; font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; line-height: 1.35; }
+  .discover-living { background: var(--sand); }
+  .discover-heading p { margin:.65rem 0 1.5rem;color:var(--ink-soft) }
+  .discover-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem }
+  .discover-grid a { display:grid;gap:.65rem;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(1.25rem,3vw,2rem);text-decoration:none }
+  .discover-grid strong { font-family:Georgia,serif;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--ink) }
+  .discover-grid span { color:var(--ink-soft) }
+  .discover-grid .discover-link { color:var(--ocean);font-weight:800;margin-top:.5rem }
+  .discover-grid a:hover { box-shadow:var(--shadow) }
+  @media(max-width:650px){.discover-grid{grid-template-columns:1fr}}
   .guide { background: var(--seafoam); }
   .guide-grid { align-items: center; }
   .guide img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }

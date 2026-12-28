@@ -1,0 +1,32 @@
+---
+interface Props { property: {id:string,title:string,summary:string,transaction:string,type:string,areaLabel:string,url:string,price:string,area:string|null,bedrooms:string|null,localImage?:{src:string,alt:string,width:number,height:number}|null} }
+const {property:p}=Astro.props;
+const label=p.transaction==="development"?"Lançamento":({house:"Casa",villa:"Casa",apartment:"Apartamento",commercial:"Imóvel comercial",land:"Terreno"} as Record<string,string>)[p.type];
+---
+<article class="sale-card" data-sale-id={p.id} data-sale-category={p.type} data-sale-transaction={p.transaction}>
+  {p.localImage && <a href={p.url} class="sale-media" aria-label={p.title}><img src={p.localImage.src} alt={p.localImage.alt} width={p.localImage.width} height={p.localImage.height} loading="lazy" decoding="async"/></a>}
+  <div class="sale-body">
+    <p class="sale-location">{p.areaLabel} · {label}</p>
+    <h3><a href={p.url}>{p.title}</a></h3>
+    {p.summary && <p class="sale-summary">{p.summary}</p>}
+    <div class="sale-footer">
+      {(p.area || p.bedrooms) && <p class="sale-facts">{[p.area && p.area+" m²",p.bedrooms && p.bedrooms+(p.bedrooms==="1"?" quarto":" quartos")].filter(Boolean).join(" · ")}</p>}
+      <strong class="sale-price">{p.price}</strong>
+      <a class="sale-detail" href={p.url}>Ver imóvel →</a>
+    </div>
+  </div>
+</article>
+<style>
+.sale-card{min-width:0;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.sale-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.sale-media{display:block;aspect-ratio:3/2;background:var(--seafoam);overflow:hidden}
+.sale-media img{display:block;width:100%;height:100%;object-fit:cover}
+.sale-body{display:grid;grid-template-rows:auto auto 1fr auto;padding:1.2rem}
+.sale-location,.sale-facts{color:var(--ink-soft);font-size:.86rem;margin:0}
+.sale-body h3{font-family:Georgia,serif;font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.05;margin:.35rem 0 .7rem;text-wrap:balance}
+.sale-body h3 a{text-decoration:none}.sale-body h3 a:hover{text-decoration:underline}
+.sale-summary{margin:.2rem 0 0;line-height:1.6;color:var(--ink-soft)}
+.sale-footer{align-self:end;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.sale-facts{margin:0 0 .55rem}.sale-price{display:block;font-size:1.12rem;color:var(--ink);font-weight:800}.sale-detail{display:inline-block;margin-top:.8rem;color:var(--ocean);font-weight:800;text-underline-offset:.2em}
+@media(prefers-reduced-motion:reduce){.sale-card{transition:none}.sale-card:hover{transform:none}}
+</style>
