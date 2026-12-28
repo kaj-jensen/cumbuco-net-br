@@ -33,3 +33,6 @@ wrangler.release.json
 wrangler.preview.json
 
 deployment-result.json
+
+.sales-cache/
+/public/sales-cards/

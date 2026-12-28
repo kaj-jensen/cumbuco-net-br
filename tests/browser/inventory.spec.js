@@ -22,7 +22,16 @@ test('public rental feed and contextual purchase links match published pages',as
   }
   await page.goto('/properties/');
   expect(JSON.stringify(feed)).not.toContain('reservedDates');
-  await expect(page.locator('.purchase-links a')).toHaveAttribute('href',pt?'https://fortalezaimoveis.com.br/imoveis/cumbuco/':'https://www.fortalezarealestate.com.br/properties-for-sale/');
+  if(pt){
+    await expect(page.locator('.purchase-links a[href="/imoveis-a-venda/"]')).toBeVisible();
+    await expect(page.locator('.purchase-links a[href="/morar-no-cumbuco/"]')).toBeVisible();
+    await page.locator('.purchase-links a[href="/imoveis-a-venda/"]').click();
+    await expect(page).toHaveURL(/\/imoveis-a-venda\/$/);
+    await expect(page.locator('.source-note a')).toHaveAttribute('href','https://fortalezaimoveis.com.br/imoveis/cumbuco/');
+    await page.goto('/properties/');
+  } else {
+    await expect(page.locator('.purchase-links a')).toHaveAttribute('href','https://www.fortalezarealestate.com.br/properties-for-sale/');
+  }
   await expect(page.locator('.purchase-links')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

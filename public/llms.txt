@@ -1,6 +1,6 @@
 # Cumbuco Aluguéis
 
-> Aluguéis por temporada e guia local de Cumbuco, Ceará, Brasil.
+> Portal de Cumbuco: hospedagem, turismo, vida local e compra de imóveis, Ceará, Brasil.
 
 Cumbuco Aluguéis trabalha com hospedagem em Cumbuco desde 2003. O objetivo principal do site é ajudar visitantes a comparar imóveis e solicitar uma cotação pessoal. O site não faz reservas instantâneas nem recebe pagamentos.
 
@@ -18,9 +18,15 @@ Cumbuco Aluguéis trabalha com hospedagem em Cumbuco desde 2003. O objetivo prin
 - [Anuncie seu imóvel](https://www.cumbuco.net.br/list-your-property/): Informações para proprietários.
 - [Contato](https://www.cumbuco.net.br/contact-cumbuco-rentals/): Consultas pessoais sobre imóveis e viagens.
 
+- [Morar no Cumbuco](https://www.cumbuco.net.br/morar-no-cumbuco/): Regiões, rotina e moradia.
+- [Imóveis à venda](https://www.cumbuco.net.br/imoveis-a-venda/): Seleção de imóveis da Fortaleza Imóveis.
+- [Casas à venda](https://www.cumbuco.net.br/casas-a-venda/): Casas residenciais e de praia para compra.
+- [Apartamentos à venda](https://www.cumbuco.net.br/apartamentos-a-venda/): Apartamentos para compra.
+- [Lançamentos](https://www.cumbuco.net.br/lancamentos/): Novos empreendimentos.
+
 ## Transparência editorial e comercial
 
-- O aluguel por temporada é o serviço principal do site.
+- O aluguel por temporada permanece o serviço principal do site. As consultas de compra e os anúncios originais ficam na Fortaleza Imóveis.
 - Os guias são recursos editoriais e não são preenchidos por coleta automática.
 - Informações operacionais podem mudar e devem ser confirmadas diretamente.
 - Parceiros em destaque recebem visibilidade comercial, sem comprar posição editorial.

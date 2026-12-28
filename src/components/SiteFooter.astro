@@ -6,13 +6,14 @@ import { site } from "../config/site";
   <div class="shell footer-grid">
     <div>
       <p class="footer-brand">{site.shortName}</p>
-      <p class="footer-copy">Villas especiais, mar quente, vento constante e um jeito mais fácil de se hospedar em Cumbuco.</p>
+      <p class="footer-copy">Descubra Cumbuco: villas e apartamentos para suas férias, guia local, moradia e imóveis à venda.</p>
       <a class="footer-whatsapp" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a>
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </div>
     <div>
       <p class="footer-label">Navegue</p>
       {site.primaryNavigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/imoveis-a-venda/">Imóveis à venda</a>
     </div>
     <div>
       <p class="footer-label">Informações</p>

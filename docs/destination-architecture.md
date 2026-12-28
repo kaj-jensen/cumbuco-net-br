@@ -9,7 +9,7 @@ This document defines the Stage 2 information architecture and content model for
 - `Vacation Rentals` remains the first primary-navigation destination.
 - Existing rental URLs are preserved.
 - The homepage hero and first major content section remain rental-led.
-- Destination content supports rental discovery rather than replacing it.
+- Destination content supports rental discovery rather than replacing it. The Portuguese portal also guides prospective residents and buyers; Fortaleza Imóveis exclusively maintains sales inventory and enquiries.
 - Private property-owner margin arrangements are never explained publicly.
 
 ## Approved route architecture
@@ -128,3 +128,7 @@ The homepage should introduce destination content only after the featured-rental
 - Stage 5: guide clusters and editorial expansion
 - Stage 6: business listings and Featured Partners
 - Stage 7: final schema, internal links, metadata, and performance refinement
+
+## Stage 8: living and buying (Portuguese portal)
+
+Retain rental-first navigation, homepage hero, published rental URLs and existing enquiry flow. Add `Morar e comprar` after the local guide. `/morar-no-cumbuco/` and `/imoveis-a-venda/` (with `/casas-a-venda/`, `/apartamentos-a-venda/`, `/lancamentos/`) are self-canonical editorial collections with distinct purchase intent. No individual duplicate detail pages or English alternate markup until translations exist. The sales cards deliberately follow the existing Fortaleza Imóveis property-card layout (3:2 imagery, serif title, public summary, facts, price and detail link). Only the approved public source feed supplies listings, summaries, prices, and images; the agency handles details, availability and purchase enquiries. The build fetches validated data once and optimizes local images without adding browser origins. Failed refresh builds show live links rather than cached cards. A successful site remains a static snapshot until the next successful rebuild; no live availability claim. Release sequence: agency feed first, then Cumbuco; verify both brands and screen sizes and required checks before deployment. Schedule a daily checked rebuild only after reviewing operational costs and production approval. No automatic production deployment is enabled by this PR.
